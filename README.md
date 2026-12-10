@@ -9,5 +9,9 @@ Privacy policy and support pages for our games.
 - [Tidefill: support](tidefill/support.html)
 - [Tidefill: privacy policy](tidefill/privacy.html)
 - [Tidefill: gizlilik politikası (TR)](tidefill/privacy-tr.html)
+- [Postlet: support](postlet/support.html)
+- [Postlet: privacy policy](postlet/privacy.html)
+- [Postlet: gizlilik politikası (TR)](postlet/privacy-tr.html)
+- [Postlet: politica de confidențialitate (RO)](postlet/privacy-ro.html)
 
 Contact: ilkem.erol@hotmail.com
