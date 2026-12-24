@@ -29,6 +29,7 @@ The addresses of the support and privacy pages are in the App Store. Do not rena
 
 - **New drawing of the studio sign:** replace `tools/sign.webp` (transparent, about 1000 px), then run `node tools/brand.mjs`. It makes the sign, the favicon, the touch icon and the pictures for shared links. It needs Node 22 and Google Chrome.
 - **Lumiset is out:** replace the "Coming soon to the App Store" lines in `index.html` and `lumiset/index.html` (two places), and "Coming soon" in the list of worlds at the end of the other game pages, with the store button.
+- **Rakestone is out:** until then `rakestone/` has only its support and privacy pages and nothing links to them. On the day: `rakestone/index.html`, the world on the home page, the icon in the bar of every page, the list of worlds at the end of the game pages, the name in the strip of the three pages as a link to the game page (as in `lumiset/`), and the lines in `sitemap.xml`.
 - **A new language in Postlet:** add it to `languages` in `postlet/page.js`, and change the sentences in `index.html` and `postlet/index.html`.
 - **A store link** opens in a new tab: `target="_blank" rel="noopener"` and a hidden "(opens in a new tab)".
 

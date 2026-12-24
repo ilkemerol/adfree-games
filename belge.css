@@ -10,15 +10,16 @@
 .snugdock{--face:Righteous;--mark:#a63c0c}
 .lumiset{--mark:#5a3fd0}
 .postlet{--face:Fraunces;--mark:#9a4430}
+.rakestone{--mark:#08692b}
 
 /* the strip */
 .strip{position:relative;margin-top:-66px;height:216px;padding-top:86px}
 .strip::before{content:"";position:absolute;inset:0;background:var(--stuff)}
 .strip p{position:relative;z-index:3;width:var(--in);margin:0 auto;padding-inline:16px}
-.strip a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border-radius:15px;text-decoration:none;font-weight:800;line-height:1.2;color:var(--ink);
+.strip a,.strip b{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border-radius:15px;text-decoration:none;font-weight:800;line-height:1.2;color:var(--ink);
   background:linear-gradient(#fff,#eef3fb);box-shadow:inset 0 0 0 1px #fff,0 3px 0 var(--tile-edge),0 8px 18px rgba(20,24,50,.28);transition:transform .15s}
 .strip a:hover{transform:translateY(-2px)}
-.strip a img{border-radius:9px}
+.strip a img,.strip b img{border-radius:9px}
 .thing{position:absolute;z-index:2;right:max(18px,50% - 350px);bottom:0;width:150px;height:104px;pointer-events:none}
 .thing>*{position:absolute;max-width:none;height:auto;filter:drop-shadow(0 6px 6px rgba(20,24,50,.35))}
 .tensile .strip{--stuff:linear-gradient(transparent 70%,rgba(94,48,10,.4)),url(img/tensile/bench.webp) 40% 0/1100px auto}
@@ -32,6 +33,8 @@
 .lumiset .thing img{width:120px;right:8px;top:-12px}
 .postlet .strip{--stuff:repeating-linear-gradient(#f9f2e6 0 31px,#e3d5bd 31px 32px)}
 .postlet .thing img{width:134px;right:0;top:-14px;border:6px solid #fffaf0;rotate:-5deg}
+.rakestone .strip{--stuff:linear-gradient(transparent calc(100% - 66px),#9a9da0 0 calc(100% - 63px),#494b4c 0),url(img/rakestone/gravel.webp) 50% 0/162px}
+.rakestone .thing img{width:92px;left:0;top:-7px}.rakestone .thing img+img{width:46px;left:98px}
 
 /* the sheet */
 .page{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);width:var(--in);margin:-30px auto 0}
@@ -53,7 +56,7 @@
 .lang a:not([lang]){margin-right:0;padding:0 6px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
 .doc h1{margin-top:22px;font:400 clamp(30px,8.4vw,44px)/1.12 var(--face),Nunito,sans-serif;letter-spacing:0;overflow-wrap:break-word}
-.tidefill h1,.lumiset h1{font-weight:900;letter-spacing:-.02em}
+.tidefill h1,.lumiset h1,.rakestone h1{font-weight:900;letter-spacing:-.02em}
 .postlet h1{font-weight:600;letter-spacing:-.01em}
 .muted{margin-top:10px;font-weight:600;color:#44506f}
 .top .get svg path+path{stroke:#a86400}
@@ -101,6 +104,7 @@
   .lang::before,.lang a{margin-right:6px;padding:0 11px;font-size:15px}
   .postlet .thing img{width:96px;top:20px}
   .snugdock .thing img{width:58px;right:6px;top:-6px}
+  .rakestone .thing img{width:72px;left:38px;top:3px}.rakestone .thing img+img{width:36px;left:114px}
   .lang a:not([lang]){display:none} /* the studio is one tap away in the bar right above */
 }
 @media(min-width:600px){
@@ -110,6 +114,7 @@
   .strip p{padding-inline:4px}
   .thing{right:max(44px,50% - 350px);scale:1.35;transform-origin:100% 100%}
   .page::before{border-radius:30px;box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--tile-edge),0 18px 40px rgba(28,46,92,.16)}
+  .rakestone .thing img{top:9px}
   .top{padding-top:40px}
   .doc main h2{font-size:28px}
   .doc main h3{font-size:20px}
