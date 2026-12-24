@@ -1,0 +1,50 @@
+/* Tidefill page: from the sky over the bay down to the wet stone */
+:root{--ground:#f4ead6;--text:#0b3c49}
+.sea,.reef,.hours{color:#0b3c49;position:relative}
+.take{padding-top:140px}
+.sea{margin-top:-66px;padding:84px 0 40px;z-index:1}
+.sea::before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;background:#39b9b8 url(../img/tidefill/coast.webp) 50% 0/501px auto;-webkit-mask:var(--shore) 0 100%/1200px 60px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 59px) no-repeat;mask:var(--shore) 0 100%/1200px 60px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 59px) no-repeat}
+.shoreline{display:grid;gap:14px;justify-items:center;text-align:center}
+.shoreline h1 img{width:min(78vw,480px)}
+.shoreline .line{font-weight:900;letter-spacing:-.015em;font-size:clamp(23px,2.6vw,34px);margin:0 auto}
+.shoreline .acts{justify-content:center;margin-top:16px}
+.shoreline .facts{margin-top:14px}
+.shoreline .pool{margin-top:18px;max-width:640px}
+.sea .lap.foot{z-index:-1;bottom:-116px}
+#play{scroll-margin-top:80px}
+.round{padding-top:34px;padding-bottom:44px}
+.round ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:38px}
+.round h3{margin:14px 0 4px;font-size:22px;font-weight:900}
+.round .pool{max-width:420px}
+.reef{padding:104px 0 110px;background:linear-gradient(#bfe9e0,#e4f5ee 420px)}
+.reef h2.in{margin-top:76px}
+.hours{z-index:1;margin:-58px 0;padding:112px 0 104px;-webkit-mask:var(--both);mask:var(--both)}
+.light,.light img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.light img{object-fit:cover;opacity:0;transition:opacity .9s}
+[data-hour=morning] .light img:nth-child(1),[data-hour=sunset] .light img:nth-child(2),[data-hour=moonlight] .light img:nth-child(3){opacity:1}
+.hours .in{display:grid;gap:34px}
+.hours .slab{padding-top:32px}
+.hours .slab p{margin-top:12px}
+[data-hour=sunset] .pool{filter:url(#sunset)}
+[data-hour=moonlight] .pool{filter:url(#moonlight)}
+.dial{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px;padding:6px;border-radius:18px;background:#c9b183;box-shadow:inset 0 3px 5px rgba(80,56,20,.4)}
+.dial button{min-height:48px;border-radius:13px;font-weight:800;font-size:clamp(15px,4.2vw,18px);color:#2f2410}
+.dial button[aria-pressed=true]{background:linear-gradient(#fffaf0,#f1e4c8);color:#0b3c49;box-shadow:0 3px 0 #9d7f57,0 6px 10px rgba(80,56,20,.35)}
+@media(min-width:500px){.sea::before{background-image:url(../img/tidefill/coast-wide.webp);background-size:cover;background-position:50% 0}}
+@media(min-width:900px){
+  .take{padding-top:170px}
+  .sea{padding:110px 0 130px;margin-top:-72px}
+  .shoreline{grid-template-columns:1fr 1fr;justify-items:start;text-align:left;align-items:center;column-gap:70px}
+  .shoreline h1{justify-self:end}
+  .shoreline .line{margin:0}
+  .shoreline .acts{justify-content:flex-start}
+  .shoreline .pool{grid-column:1/-1;justify-self:center;margin-top:0}
+  #play{margin-top:-168px;z-index:2}
+  .round{margin-top:0;padding:48px 48px 56px}
+  .round ol{grid-template-columns:repeat(3,1fr);gap:40px}
+  .reef{padding:104px 0 150px}
+  .reef h2.in{text-align:center;margin-top:110px}
+  .hours{padding:150px 0}
+  .hours .in{grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .hours .slab{margin-top:0;padding:40px}
+}

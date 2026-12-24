@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tensile: Rope Math Puzzle, by AdFree Games</title>
+<meta name="description" content="Join two nails that make the number. Ropes stay and never cross. No ads, 500 levels, fully offline.">
+<meta name="theme-color" content="#c98f47">
+<link rel="icon" href="../img/sign.webp" type="image/webp">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body class="game">
+<a class="skip" href="#play">Skip to the order of the ropes</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="../" aria-label="AdFree Games, home"><img src="../img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="./" aria-label="Tensile" aria-current="page"><img src="../img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="../tidefill/" aria-label="Tidefill"><img src="../img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="../snugdock/" aria-label="Snugdock"><img src="../img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="../lumiset/" aria-label="Lumiset"><img src="../img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="../postlet/" aria-label="Postlet"><img src="../img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
+
+<main>
+  <section class="plank light" aria-labelledby="name">
+    <div class="in top">
+      <div class="say">
+        <h1 id="name"><img src="../img/tensile/logo.webp" alt="Tensile" width="1100" height="409"></h1>
+        <p class="line">Sums you can pull tight.</p>
+        <p>Pick a nail, find its partner, hit the number. The rope you pull stays where it is, and the next one has to find its way around it.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6829416075" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Tensile on the App Store<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="facts">No ads. 500 levels. Fully offline.</p>
+      </div>
+      <div>
+        <div class="board" data-rounds="5" role="group" aria-label="A small Tensile board. Join two nails that make the number.">
+          <p class="plate"><span></span></p>
+          <div class="ropes" aria-hidden="true"></div>
+        </div>
+        <div class="targets" role="group" aria-label="Pick a target for the board"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plank mid" id="play" aria-labelledby="order">
+    <div class="in">
+      <h2 id="order">The easy pair can cost you the last one</h2>
+      <p class="lead">Ropes never cross, and they stay where you pull them. These nails add up to 12 in pairs, and both boards start with the same 5.</p>
+      <div class="orders">
+        <figure><div class="mini" data-ropes="0-3" data-stuck="4-5" role="img" aria-label="The 5 is joined to the far 7. That rope lies between the 4 and the 8, so they can no longer meet."></div>
+          <figcaption><b>Take the 7 across the board,</b> and its rope lies between 4 and 8. They will never meet.</figcaption></figure>
+        <figure><div class="mini" data-ropes="0-1 2-3 4-5" role="img" aria-label="The 5 is joined to the near 7. The other 5 and 7, and the 4 and the 8, are joined too."></div>
+          <figcaption><b>Take the 7 next door,</b> and all six nails find a partner.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="plank deep" aria-labelledby="cabinet">
+    <div class="in">
+      <h2 id="cabinet">Pull a different rope</h2>
+      <p class="lead">Touch one and every rope on this page changes to it. In the game you start with three; the one-time purchase adds 43 more, 14 of them moving.</p>
+    </div>
+    <div class="rack" role="group" aria-label="Ropes">
+      <button type="button" data-rope="rope" aria-pressed="true"><i></i><span>Hemp</span></button>
+      <button type="button" data-rope="rope-tar" aria-pressed="false"><i></i><span>Tarred</span></button>
+      <button type="button" data-rope="rope-sailor" aria-pressed="false"><i></i><span>Sailor</span></button>
+      <button type="button" data-rope="rope-paracord" aria-pressed="false"><i></i><span>Paracord</span></button>
+      <button type="button" data-rope="rope-rainbow" aria-pressed="false"><i></i><span>Rainbow</span></button>
+    </div>
+    <h2 class="in pinned" id="look">Pinned above the bench</h2>
+    <ul class="posters" tabindex="0" aria-labelledby="look">
+      <li><img src="../img/tensile/screen-1.webp" alt="Screenshot: level 23, adds to 19, with four ropes pulled. Caption: Ropes never cross." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/tensile/screen-2.webp" alt="Screenshot: level 56, x + 2y = 30. Caption: Solve for x and y." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/tensile/screen-5.webp" alt="Screenshot: level 209, differs by 37, with rainbow ropes and a hammer in the way. Caption: Boards get trickier as you go." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/tensile/screen-6.webp" alt="Screenshot: the rope cabinet with burning rope, ice, lightning and chains. Caption: Unlock 43 more ropes." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/tensile/screen-7.webp" alt="Screenshot: level complete, with three stars and the string-art pattern of the board. Caption: Earn sheriff stars." width="800" height="1738" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <section class="take" aria-labelledby="t-take">
+    <div class="in">
+      <div class="say">
+        <img class="appicon" src="../img/tensile/icon.webp" alt="" width="512" height="512" loading="lazy">
+        <h2 id="t-take">Hang it on your own wall</h2>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6829416075" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Tensile on the App Store<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="acts"><a class="more" href="support.html">Tensile support</a> <a class="more" href="privacy.html">Privacy policy</a></p>
+      </div>
+      <dl>
+        <div><dt>Ads</dt><dd>Not a single one</dd></div>
+        <div><dt>Price</dt><dd>Free. All 500 levels are free to play; one optional purchase adds ropes, hints and unlimited energy.</dd></div>
+        <div><dt>Energy</dt><dd>You start with 5. Winning a level costs nothing; a failed level or a Refresh costs 1, and 1 comes back every 15 minutes. The one-time purchase makes it unlimited.</dd></div>
+        <div><dt>Levels</dt><dd>500, from 4 nails to 18, with sums, differences, products, quotients and equations</dd></div>
+        <div><dt>At the end</dt><dd>Every finished board leaves a string-art pattern made of your own ropes</dd></div>
+        <div><dt>Offline</dt><dd>The whole game plays without a connection</dd></div>
+        <div><dt>Languages</dt><dd>English, German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese, Russian, Thai, Turkish, Vietnamese</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="doors" aria-labelledby="t-doors">
+    <h2 id="t-doors" class="in">The other four worlds</h2>
+    <ul>
+      <li class="d-sea"><a href="../tidefill/"><img src="../img/tidefill/sea-scallop.webp" alt="" width="288" height="288" loading="lazy"><b>Tidefill</b><span>Lift one shell</span></a></li>
+      <li class="d-space"><a href="../snugdock/"><img src="../img/snugdock/ship-green-shut.webp" alt="" width="270" height="549" loading="lazy"><b>Snugdock</b><span>Find the shuttle it fits</span></a></li>
+      <li class="d-glass"><a href="../lumiset/"><img src="../img/lumiset/card-lantern.webp" alt="" width="192" height="192" loading="lazy"><b>Lumiset</b><span>Coming soon</span></a></li>
+      <li class="d-paper"><a href="../postlet/"><img src="../img/postlet/postcard-galata.webp" alt="" width="900" height="600" loading="lazy"><b>Postlet</b><span>Match the words</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="desk small">
+  <p>Questions about Tensile reach the person who makes it: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="../">All games</a></li>
+  </ul>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
+<script src="../site.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

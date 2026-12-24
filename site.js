@@ -1,3 +1,4 @@
+// Small pieces of play shared by the home page and the game pages. Pages with their own piece use window.play.
 (() => {
 const base = document.currentScript.src.replace(/site\.js.*$/, '');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,57 +31,64 @@ function pairs(items, match, join) {
   }));
 }
 
+window.play = { base, still, $, $$, add, go, at, stage, pairs };
+
 /* ---------- Tensile ---------- */
+const nail = (board, [x, y], i, tag = 'button') => add(board, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="nail" style="--x:${x};--y:${y};--img:url(${base}img/tensile/nail-${i % 5}.webp)"><i></i><b></b></${tag}>`);
+// A rope between two nails, laid out from where the nails are now.
+function rope(box, a, b, grow) {
+  const n = a.offsetWidth, ax = a.offsetLeft + n / 2, ay = a.offsetTop + n * .44, dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
+  const el = add(box, `<div class="rope" style="left:${ax}px;top:${ay - n * .135}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><u></u><span><s></s></span></div>`);
+  if (grow && !still) {
+    go($('s', el), [{ transform: 'translateX(-100%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.5,0,.2,1)' });
+    go($('u', el), [{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], 460);
+    go(b, [{ scale: 1 }, { scale: 1, offset: .6 }, { scale: 1.14 }, { scale: 1 }], 620);
+  }
+}
+Object.assign(window.play, { nail, rope });
+// In every round the pairs stand in order: 1st with 2nd, 3rd with 4th, and so on.
+const rounds = [
+  { say: 'Adds to', goal: 19, n: [18, 1, 9, 10, 15, 4, 6, 13], ok: (a, b) => a + b === 19 },
+  { say: 'Multiplies to', goal: 24, n: [2, 12, 3, 8, 24, 1, 4, 6], ok: (a, b) => a * b === 24 },
+  { say: 'Differs by', goal: 26, n: [42, 68, 31, 5, 80, 54, 15, 41], ok: (a, b) => Math.abs(a - b) === 26 },
+  { say: 'Divides to', goal: 3, n: [39, 13, 24, 8, 27, 9, 54, 18], ok: (a, b) => a === 3 * b || b === 3 * a },
+  { say: 'x + 2y =', goal: 30, n: [18, 6, 26, 2, 4, 13, 8, 11], ok: (a, b) => a + 2 * b === 30 },
+];
 $$('.board').forEach(board => {
   const spots = [[12, 34], [44, 26], [78, 30], [90, 60], [10, 64], [54, 50], [24, 93], [71, 83]];
-  const rounds = [
-    { say: 'Adds to', goal: 19, n: [18, 1, 9, 10, 15, 4, 6, 13], ok: (a, b) => a + b === 19 },
-    { say: 'Multiplies to', goal: 24, n: [2, 12, 3, 8, 24, 1, 4, 6], ok: (a, b) => a * b === 24 },
-  ];
-  const ropes = $('.ropes', board), plate = $('.plate span', board);
-  let round, joined = [], hands = 0;
-  const nails = spots.map(([x, y], i) => add(board, `<button type="button" class="nail" aria-pressed="false" style="--x:${x};--y:${y};--img:url(${`${base}img/tensile/nail-${i % 5}.webp`})"><i></i><b></b></button>`));
-  const val = b => +b.dataset.v;
-  function rope(a, b, grow) {
-    const n = a.offsetWidth, ax = a.offsetLeft + n / 2, ay = a.offsetTop + n * .44, dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
-    const el = add(ropes, `<div class="rope" style="left:${ax}px;top:${ay - n * .135}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><u></u><span><s></s></span></div>`);
-    if (grow && !still) {
-      go($('s', el), [{ transform: 'translateX(-100%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.5,0,.2,1)' });
-      go($('u', el), [{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], 460);
-      go(b, [{ scale: 1 }, { scale: 1, offset: .6 }, { scale: 1.14 }, { scale: 1 }], 620);
-    }
-  }
+  const count = +board.dataset.rounds || 2, ropes = $('.ropes', board), plate = $('.plate span', board);
+  let round, joined = [], hands = 0, turn = 0, wait = 0;
+  const nails = spots.map((p, i) => nail(board, p, i)), val = b => +b.dataset.v;
   function join(a, b, grow = true) {
     if (a.classList.contains('done') || b.classList.contains('done')) return;
-    joined.push([a, b]); rope(a, b, grow);
+    joined.push([a, b]); rope(ropes, a, b, grow);
     [a, b].forEach(n => { n.classList.add('done'); n.ariaPressed = 'false'; n.ariaLabel = `Nail ${val(n)}, joined`; });
     if (joined.length === 4 && grow && !still) setTimeout(() => $$('.rope', ropes).forEach((r, i) => $('span', r).animate([0, 5, -4, 2, 0].map(y => ({ translate: `0 ${y}px` })), { duration: 420, delay: i * 110 })), 600);
   }
   function deal(i) {
-    round = rounds[i % 2]; joined = []; ropes.textContent = '';
+    turn = i % count; round = rounds[turn]; joined = []; wait = 0; ropes.textContent = '';
     plate.innerHTML = `${round.say} <b>${round.goal}</b>`;
     nails.forEach((n, k) => { n.dataset.v = round.n[k]; $('b', n).textContent = round.n[k]; n.classList.remove('done'); n.ariaPressed = 'false'; n.ariaLabel = `Nail ${round.n[k]}`; });
     join(nails[0], nails[1], false);
+    if (still) [2, 4, 6].forEach(i => join(nails[i], nails[i + 1], false));
+    board.dispatchEvent(new CustomEvent('dealt', { detail: turn }));
   }
+  board.addEventListener('deal', e => { hands = 0; deal(e.detail); });
   deal(0);
-  if (still) [2, 4, 6].forEach(i => join(nails[i], nails[i + 1], false));
   pairs(nails, (a, b) => round.ok(val(a), val(b)), join);
   board.addEventListener('click', () => { hands = Date.now(); });
-  new ResizeObserver(() => { ropes.textContent = ''; joined.forEach(([a, b]) => rope(a, b, false)); }).observe(board);
+  new ResizeObserver(() => { ropes.textContent = ''; joined.forEach(([a, b]) => rope(ropes, a, b, false)); }).observe(board);
+  if (still) return;
   // plays by itself; steps back for eight seconds whenever someone touches the board
-  let turn = 0;
-  if (!still) {
-    let seen = false;
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(board);
-    let wait = 0;
-    setInterval(() => {
-      if (!seen || Date.now() - hands < 8000 || ++wait < (joined.length === 4 ? 6 : 2)) return;
-      wait = 0;
-      if (joined.length === 4) return deal(++turn);
-      const i = [4, 2, 6].find(k => !nails[k].classList.contains('done'));
-      join(nails[i], nails[i + 1]);
-    }, 900);
-  }
+  let seen = false;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(board);
+  setInterval(() => {
+    if (!seen || Date.now() - hands < 8000 || ++wait < (joined.length === 4 ? 6 : 2)) return;
+    wait = 0;
+    if (joined.length === 4) return deal(turn + 1);
+    const i = [4, 2, 6].find(k => !nails[k].classList.contains('done'));
+    join(nails[i], nails[i + 1]);
+  }, 900);
 });
 
 /* ---------- Tidefill ---------- */
@@ -224,12 +232,6 @@ $$('.words').forEach(box => {
     a.ariaPressed = 'true'; setTimeout(() => { a.ariaPressed = 'false'; if (!a.classList.contains('done')) join(a, b); }, 600);
   }, 800);
 });
-
-/* ---------- Tidefill page: light over the pool ---------- */
-$$('.dial button').forEach(b => b.addEventListener('click', () => {
-  $('.hours').dataset.hour = b.dataset.to;
-  $$('.dial button').forEach(o => { o.ariaPressed = String(o === b); });
-}));
 
 /* ---------- the bar knows which world you are in ---------- */
 const links = $$('.home .bar nav a');

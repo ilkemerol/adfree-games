@@ -1,0 +1,52 @@
+/* Tensile page: one workbench; the wood darkens on the way down, as it does through the levels */
+:root{--ground:#3b2210;--text:#fff3df}
+h2{font-family:"Alfa Slab One",serif;letter-spacing:0!important;font-weight:400!important}
+.plank{position:relative;overflow-x:clip;background-size:clamp(880px,62vw,1180px) auto}
+.plank+.plank::before,.take::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(rgba(24,10,2,.62),transparent)}
+.plank::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:linear-gradient(rgba(255,226,168,.55) 0 2px,rgba(70,34,8,.72) 3px,rgba(48,22,4,.9))}
+.light{margin-top:-66px;padding:92px 0 74px;color:#2b1402;background-image:url(../img/tensile/bench.webp);background-position:40% 0}
+.mid{padding:74px 0 84px;color:#fff3df;background-image:url(../img/tensile/bench-3.webp);background-position:70% 0;text-shadow:0 1px 2px rgba(50,22,2,.6)}
+.deep{padding:74px 0 60px;color:#fff3df;background-image:url(../img/tensile/bench-5.webp);background-position:10% 0}
+.top{display:grid;gap:48px}
+.top .say{position:relative;isolation:isolate}
+.top .say::before{content:"";position:absolute;z-index:-1;inset:-46px -52% -34px -66px;transform:skewX(-9deg);opacity:.88;filter:blur(1.5px);--s:linear-gradient(#f8d18d,#f0c077);background:var(--s) 0 0/69% 27%,var(--s) 0 100%/69% 70.5%,var(--s) 100% 0/28.5% 27%,var(--s) 100% 100%/28.5% 70.5%;background-repeat:no-repeat}
+.top h1 img{width:min(80vw,460px)}
+.top .line{font-family:"Alfa Slab One",serif;margin-top:18px}
+.targets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:600px;margin:26px auto 0}
+.targets button{min-height:46px;padding:4px 16px 6px;border-radius:9px;font:400 16px/1 "Alfa Slab One",serif;color:#3a1c04;background:linear-gradient(100deg,#e9c668,#f6dc8c 45%,#dcae49);box-shadow:inset 0 1px 0 #fff0b8,0 2px 0 #96651f,0 5px 8px rgba(60,28,4,.4);transition:transform .15s}
+.targets button:hover{transform:translateY(-2px)}
+.targets button[aria-pressed=true]{background:#4f2c12;color:#ffe9b8;box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 #f4cf8a}
+.lead{max-width:36em;margin-top:14px;font-weight:600;font-size:1.06em}
+.orders{display:grid;gap:46px;margin-top:36px}
+.orders figcaption{max-width:26em;margin:16px auto 0;font-weight:600}
+.orders b{font-weight:900}
+.mini{position:relative;width:100%;max-width:480px;aspect-ratio:1/.94;margin:0 auto;--n:clamp(50px,14vw,66px)}
+.stuck{position:absolute;height:0;border-top:4px dashed #ffb199;transform-origin:0 50%;z-index:1}
+.cross{position:absolute;width:44px;height:44px;margin:-22px;z-index:4;border-radius:50%;background:#b3301a;box-shadow:0 0 0 3px #ffe3d3,0 4px 8px rgba(30,8,0,.5)}
+.cross::before,.cross::after{content:"";position:absolute;left:11px;top:20px;width:22px;height:4px;border-radius:2px;background:#fff;rotate:45deg}
+.cross::after{rotate:-45deg}
+.rack{margin:34px 0 70px}
+.rack button{position:relative;display:block;width:100%;height:58px;text-align:left}
+.rack i{position:absolute;left:0;right:0;top:12px;height:22px;background-size:auto 100%;filter:drop-shadow(0 7px 4px rgba(0,0,0,.55));transition:transform .25s var(--out)}
+.rack button:hover i{transform:translateY(3px)}
+.rack button:focus-visible{outline-color:#fff3df;outline-offset:-3px;box-shadow:none}
+.rack span{position:absolute;left:max(var(--gut),calc(50% - 548px));top:6px;padding:5px 16px 7px 30px;border-radius:5px 16px 16px 5px;font-weight:800;color:#3a1c04;background:#f3dfb8;box-shadow:0 3px 0 #b79358,0 6px 9px rgba(0,0,0,.45);rotate:-1.5deg}
+.rack button:nth-child(2n) span{margin-left:min(34vw,300px);rotate:1.5deg}
+.rack span::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#3b2210}
+.rack [aria-pressed=true] span{background:linear-gradient(#ffcf4a,var(--gold))}
+.posters{scrollbar-color:#e0a94f transparent;padding-top:26px}
+.posters li{position:relative}
+.posters li:nth-child(odd){rotate:-1.2deg}.posters li:nth-child(even){rotate:1.4deg}
+.posters li::before{content:"";position:absolute;z-index:1;left:50%;top:-20px;width:44px;height:44px;margin-left:-22px;background:url(../img/tensile/nail-2.webp) 0/100% 100%}
+.posters img{border-radius:12px;box-shadow:0 16px 26px rgba(0,0,0,.55)}
+@media(min-width:900px){
+  .light{margin-top:-72px;padding:150px 0 110px}
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:80px;align-items:center}
+  .top .say{align-self:start;margin-top:26px}
+  .board{max-width:620px;--n:78px}
+  .mid{padding:120px 0 130px}.deep{padding:120px 0 90px}
+  .orders{grid-template-columns:1fr 1fr;gap:70px;margin-top:54px}
+  .rack{margin:46px 0 110px}
+  .rack button{height:74px}.rack i{top:16px;height:28px}.rack span{top:12px}
+  .pinned{text-align:center}
+}
