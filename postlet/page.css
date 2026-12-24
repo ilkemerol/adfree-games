@@ -26,7 +26,7 @@ h1,.leaf h2,.shots h2,.doors h2{font-family:Fraunces,serif;font-weight:600!impor
 .pile figure:nth-child(1){left:0;top:0;rotate:-5deg}.pile figure:nth-child(2){right:0;top:24%;rotate:4deg}.pile figure:nth-child(3){left:5%;top:50%;rotate:-2deg}
 .pile figure:nth-child(2) .tape{background:repeating-linear-gradient(90deg,rgba(214,132,112,.85) 0 7px,rgba(233,170,150,.85) 7px 14px)}
 .tape{z-index:1}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pick{display:grid;grid-template-columns:repeat(2,max-content);gap:8px;margin-top:26px}
 .pick button{min-height:50px;padding:6px 18px 8px;border-radius:12px 12px 4px 4px;font-weight:800;color:#3a3530;background:#ead9bb;box-shadow:inset 0 -3px 0 #cdb589}
 .pick button[aria-pressed=true]{background:#3f5f86;color:#fff;box-shadow:inset 0 -3px 0 #27405f}
 .pick small{display:block;font-size:13px;font-weight:700}
