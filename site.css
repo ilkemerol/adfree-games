@@ -195,19 +195,20 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .glass h2 img{filter:drop-shadow(0 3px 5px rgba(50,32,130,.55))}
 .soon{display:inline-block;padding:12px 18px;border-radius:14px;font-weight:800;border:2px solid rgba(30,26,74,.55);background:rgba(255,255,255,.4)}
 .table{position:relative;display:block;width:100%;max-width:580px;margin:0 auto;aspect-ratio:1/.92;container-type:inline-size}
-.table span,.table img{position:absolute;max-width:none;pointer-events:none}
+.table span,.table button,.table img{position:absolute;max-width:none}
+.table span,.table img{pointer-events:none}
 .table .gc{width:27cqw;height:35cqw;border-radius:4cqw;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);rotate:calc(var(--r)*1deg);background:linear-gradient(160deg,rgba(190,176,255,.9),rgba(116,98,214,.92) 45%,rgba(82,66,186,.95));box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.65),inset 0 -1.2cqw 2cqw rgba(140,220,255,.45),0 2.4cqw 4cqw rgba(40,24,110,.38)}
 .table .gc b,.table .cat b{position:absolute;left:4%;right:4%;top:3.5%;padding:.9cqw 0 1.1cqw;border-radius:2.6cqw;background:#4a3d96;color:#fff;font-weight:800;font-size:max(12px,3.4cqw);line-height:1.15;text-align:center}
 .table .gc img{left:11%;top:26%;width:78%}
-.table .cat{width:34cqw;height:42.5cqw;left:33cqw;top:3cqw;background:url(img/lumiset/category.webp) 0/100% 100%;filter:drop-shadow(0 2cqw 3cqw rgba(40,24,110,.45))}
+.table .cat{width:34cqw;height:42.5cqw;background:url(img/lumiset/category.webp) 0/100% 100%;filter:drop-shadow(0 2cqw 3cqw rgba(40,24,110,.45))}
 .table .cat b{left:9%;right:9%;top:9%;border-radius:2cqw;font-size:max(11px,3cqw)}
 .table .orb{left:50%;top:60%;width:14cqw;height:14cqw;margin:-7cqw;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9b8,#ffac3b 55%,#e07f10);display:block}
 .table .orb img{inset:24%;width:52%}
 .table .arc{inset:-1.8cqw;border-radius:50%;border:1.3cqw solid rgba(255,255,255,.28)}
 .table svg{position:absolute;inset:-2.3cqw;width:18.6cqw;height:18.6cqw}
 .table path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;opacity:.28}
-.table .bit{left:43cqw;top:18cqw;width:14cqw;opacity:0}
-.table .flare{left:10cqw;top:-16cqw;width:80cqw;height:80cqw;opacity:0}
+.table .bit{width:14cqw;opacity:0}
+.table .flare{width:80cqw;height:80cqw;opacity:0}
 
 /* Postlet: a sheet of notebook paper over the glass */
 .paper{color:#3a3530;--m:12px;padding-bottom:36px}
@@ -300,6 +301,7 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 }
 /* ---------- shared by the game pages: each page.css sets --ground and --text ---------- */
 .game h2{font-weight:900;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.lead{max-width:34em;margin-top:14px;font-weight:600;font-size:1.06em;text-wrap:pretty}
 .take,.doors{position:relative;background:var(--ground);color:var(--text)}
 @media(max-width:519px){.game .brand span{display:none}}
 .slab h2:not(:has(img)){position:static}

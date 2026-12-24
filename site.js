@@ -142,32 +142,42 @@ $$('.pool').forEach(pool => {
 });
 
 /* ---------- Snugdock ---------- */
-$$('.bay').forEach(bay => {
-  const Y = [38, 51, 63.9, 76.9], kinds = ['blue', 'green'];
-  const gem = (c, y, x = 40.5) => `<img class="gem" src="${base}img/snugdock/crystal-${c}.webp" alt="" style="top:${y}%;left:${x}%" loading="lazy">`;
-  const ship = (x, n, full) => add(bay, `<span class="ship" style="--x:${x}"><span class="shade"></span><span class="flame"></span><img src="${base}img/snugdock/ship-${n}.webp" alt="" loading="lazy">${Y.map((y, i) => i >= 4 - full ? gem(n, y) : '').join('')}${x ? '' : `<img class="shut" src="${base}img/snugdock/ship-${n}-shut.webp" alt="" style="opacity:0" loading="lazy">`}</span>`);
-  const pod = (x, c, n) => add(bay, `<span class="pod" style="--x:${x}"><img src="${base}img/snugdock/pod-back.webp" alt="" loading="lazy">${Array.from({ length: n }, (_, i) => gem(c, 63, 39.5 + (i - (n - 1) / 2) * 25)).join('')}<img src="${base}img/snugdock/pod-front.webp" alt="" loading="lazy"></span>`);
-  ship(-82, 'red', 1); ship(82, 'purple', 3);
-  let k = 0, mid = ship(0, kinds[0], 2);
-  pod(-74, 'purple', 3); pod(74, 'red', 2); let box = pod(0, 'blue', 2);
+const slotY = [38, 51, 63.9, 76.9]; // the four compartments of a shuttle, top to bottom, in % of its height
+const crystal = (c, y, x = 40.5) => `<img class="gem" src="${base}img/snugdock/crystal-${c}.webp" alt="" style="top:${y}%;left:${x}%" loading="lazy">`;
+const ship = (bay, x, c, full, shut = true) => add(bay, `<span class="ship" style="--x:${x}"><span class="shade"></span><span class="flame"></span><img src="${base}img/snugdock/ship-${c}.webp" alt="" loading="lazy">${slotY.map((y, i) => i >= 4 - full ? crystal(c, y) : '').join('')}${shut ? `<img class="shut" src="${base}img/snugdock/ship-${c}-shut.webp" alt="" style="opacity:0" loading="lazy">` : ''}</span>`);
+const pod = (bay, x, c, n) => add(bay, `<span class="pod" style="--x:${x}"><img src="${base}img/snugdock/pod-back.webp" alt="" loading="lazy">${Array.from({ length: n }, (_, i) => crystal(c, 63, 39.5 + (i - (n - 1) / 2) * (n > 2 ? 24 : 25))).join('')}<img src="${base}img/snugdock/pod-front.webp" alt="" loading="lazy"></span>`);
+// The whole cluster of a pod drops into the lowest free compartments of a shuttle.
+async function load(box, to, free) {
+  const s = to.getBoundingClientRect(), pt = to.offsetWidth / 66, gems = $$('.gem', box);
+  await Promise.all(gems.map((g, i) => {
+    const r = g.getBoundingClientRect(), size = s.width * .195 / r.width;
+    const tx = s.left + s.width / 2 - (r.left + r.width / 2), ty = s.top + s.height * slotY[free - 1 - i] / 100 - (r.top + r.height / 2);
+    return go(g, [at(0, 0), at(tx * .5, -5 * pt), at(tx, ty * .35), at(tx, ty, `scale(${size})`)], 780, { delay: i * 130, easing: 'cubic-bezier(.5,.1,.5,1)' });
+  }));
+}
+// Doors shut, flame, and out through the window.
+async function launch(it, drift = 34) {
+  const pt = it.offsetWidth / 66;
+  await go($('.shut', it), [{ opacity: 0 }, { opacity: 1 }], 220);
+  go($('.shade', it), [{ opacity: 1 }, { opacity: 0 }], 700, { delay: 300 });
+  go($('.flame', it), [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(.7)' }, { opacity: 1, transform: 'scaleY(1.15)' }], 700);
+  await go(it, [at(0, 0), at(-.8 * pt, 0), at(.8 * pt, 0), at(-.6 * pt, 0), at(0, -1 * pt)], 460, { easing: 'linear' });
+  await go(it, [{ ...at(0, -1 * pt, 'scale(1)'), opacity: 1 }, { ...at(0, -44 * pt, 'scale(.8)'), opacity: 1, offset: .45 }, { ...at(drift * pt, -118 * pt, 'scale(.13) rotate(14deg)'), opacity: 1, offset: .94 }, { ...at(drift * 1.06 * pt, -122 * pt, 'scale(.1) rotate(14deg)'), opacity: 0 }], 1900, { easing: 'cubic-bezier(.5,0,.5,1)' });
+}
+Object.assign(window.play, { ship, pod, load, launch, crystal, slotY });
+$$('button.bay').forEach(bay => {
+  const kinds = ['blue', 'green'];
+  ship(bay, -82, 'red', 1, false); ship(bay, 82, 'purple', 3, false);
+  let k = 0, mid = ship(bay, 0, kinds[0], 2);
+  pod(bay, -74, 'purple', 3); pod(bay, 74, 'red', 2); let box = pod(bay, 0, 'blue', 2);
   stage(bay, async rest => {
     await rest(1300);
-    const pt = $('.ship', bay).offsetWidth / 66, s = mid.getBoundingClientRect();
-    // the cluster drops whole into the two free compartments
-    await Promise.all($$('.gem', box).map((g, i) => {
-      const r = g.getBoundingClientRect(), size = s.width * .195 / r.width;
-      const tx = s.left + s.width / 2 - (r.left + r.width / 2), ty = s.top + s.height * Y[1 - i] / 100 - (r.top + r.height / 2);
-      return go(g, [at(0, 0), at(tx * .5, -5 * pt), at(tx, ty * .35), at(tx, ty, `scale(${size})`)], 780, { delay: i * 130, easing: 'cubic-bezier(.5,.1,.5,1)' });
-    }));
-    await go($('.shut', mid), [{ opacity: 0 }, { opacity: 1 }], 220);
-    $$('.gem', box).forEach(g => g.style.visibility = 'hidden');
-    const f = $('.flame', mid);
-    go($('.shade', mid), [{ opacity: 1 }, { opacity: 0 }], 700, { delay: 300 });
-    go(f, [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(.7)' }, { opacity: 1, transform: 'scaleY(1.15)' }], 700);
-    await go(mid, [at(0, 0), at(-.8 * pt, 0), at(.8 * pt, 0), at(-.6 * pt, 0), at(0, -1 * pt)], 460, { easing: 'linear' });
-    await go(mid, [{ ...at(0, -1 * pt, 'scale(1)'), opacity: 1 }, { ...at(0, -44 * pt, 'scale(.8)'), opacity: 1, offset: .45 }, { ...at(34 * pt, -118 * pt, 'scale(.13) rotate(14deg)'), opacity: 1, offset: .94 }, { ...at(36 * pt, -122 * pt, 'scale(.1) rotate(14deg)'), opacity: 0 }], 1900, { easing: 'cubic-bezier(.5,0,.5,1)' });
+    await load(box, mid, 2);
+    setTimeout(() => $$('.gem', box).forEach(g => g.style.visibility = 'hidden'), 220);
+    await launch(mid);
     mid.remove(); box.remove(); k = 1 - k;
-    mid = ship(0, kinds[k], 2); box = pod(0, kinds[k], 2);
+    mid = ship(bay, 0, kinds[k], 2); box = pod(bay, 0, kinds[k], 2);
+    const pt = mid.offsetWidth / 66;
     go(box, [{ ...at(0, -80 * pt), opacity: 1 }, { ...at(0, 0), opacity: 1 }], 700);
     await go(mid, [{ ...at(0, -52 * pt, 'scale(.3)'), opacity: 0 }, { ...at(0, -44 * pt, 'scale(.42)'), opacity: 1, offset: .16 }, { ...at(0, 0), opacity: 1 }], 1100);
     await rest(1400);
@@ -175,38 +185,48 @@ $$('.bay').forEach(bay => {
 });
 // The hatch opens with the scroll. Without script or motion it simply stands open.
 $$('.hangar').forEach(h => {
-  if (still) return;
-  const hatch = $('.hatch', h); let on = false, queued = false;
+  const hatch = $('.hatch', h); if (still || !hatch) return;
+  let on = false, queued = false;
   const draw = () => { queued = false; const r = h.getBoundingClientRect(), v = innerHeight, p = Math.min(1, Math.max(0, (v * .62 - r.top) / (v * .62))); hatch.style.setProperty('--open', (p * p * (3 - 2 * p)).toFixed(4)); };
   addEventListener('scroll', () => { if (on && !queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
   new IntersectionObserver(([e]) => { on = e.isIntersecting; draw(); }, { rootMargin: '20%' }).observe(h);
 });
 
 /* ---------- Lumiset ---------- */
-$$('.table').forEach(table => {
-  const cards = [['candle', 'candle', 3, 50, -7], ['oil lantern', 'lantern', 36.5, 56, 2], ['firefly', 'firefly', 70, 49, 8]];
-  const cat = add(table, `<span class="cat" style="z-index:3"><b>things that glow</b><span class="orb"><img src="${base}img/lumiset/glow-symbol.webp" alt="" loading="lazy"><svg viewBox="0 0 100 100"><path d="M58 6A45 45 0 0 1 93 64"/><path d="M85 78A45 45 0 0 1 15 78"/><path d="M7 64A45 45 0 0 1 42 6"/></svg></span></span>`);
-  const els = cards.map(([name, f, x, y, r], i) => add(table, `<span class="gc" style="--x:${x};--y:${y};--r:${r};z-index:${4 + i}"><b>${name}</b><img src="${base}img/lumiset/card-${f}.webp" alt="" loading="lazy"></span>`));
-  const arcs = $$('path', cat), flare = add(table, `<img class="flare" style="z-index:9" src="${base}img/lumiset/flare.webp" alt="" loading="lazy">`);
-  const bits = ['opal-1', 'opal-2', 'opal-3', 'glint', 'quartz-1', 'rose-1', 'opal-1', 'glint', 'opal-2', 'rose-1', 'quartz-1', 'opal-3'].map(b => add(table, `<img class="bit" style="z-index:8" src="${base}img/lumiset/light-${b}.webp" alt="" loading="lazy">`));
+const glass = (table, tag, name, file, [x, y, r], z) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="gc" style="--x:${x};--y:${y};--r:${r};z-index:${z}"><b>${name}</b><img src="${base}img/lumiset/card-${file}.webp" alt="" loading="lazy"></${tag}>`);
+const category = (table, tag, name, symbol, x, y) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="cat ${symbol}" style="z-index:3;left:${x}cqw;top:${y}cqw"><b>${name}</b><span class="orb"><img src="${base}img/lumiset/${symbol}-symbol.webp" alt="" loading="lazy"><svg viewBox="0 0 100 100"><path d="M58 6A45 45 0 0 1 93 64"/><path d="M85 78A45 45 0 0 1 15 78"/><path d="M7 64A45 45 0 0 1 42 6"/></svg></span></${tag}>`);
+// A whole set: its category card cracks, flares and breaks into pieces of light.
+async function shatter(table, cat, cards) {
+  const q = table.clientWidth / 100, x = cat.offsetLeft / q + cat.offsetWidth / q / 2, y = cat.offsetTop / q + cat.offsetHeight / q / 2;
+  const flare = add(table, `<img class="flare" style="z-index:9;left:${x - 40}cqw;top:${y - 40}cqw" src="${base}img/lumiset/flare.webp" alt="">`);
+  const bits = ['opal-1', 'opal-2', 'opal-3', 'glint', 'quartz-1', 'rose-1', 'opal-1', 'glint', 'opal-2', 'rose-1', 'quartz-1', 'opal-3'].map(b => add(table, `<img class="bit" style="z-index:8;left:${x - 7}cqw;top:${y - 7}cqw" src="${base}img/lumiset/light-${b}.webp" alt="">`));
+  cards.forEach(e => go(e, [{ opacity: 1 }, { opacity: 0 }], 120));
+  go(cat, [at(0, 0), { ...at(0, 0, 'scale(1.1)'), opacity: 1, offset: .75 }, { ...at(0, 0, 'scale(1.16)'), opacity: 0 }], 460);
+  go(flare, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .4 }, { transform: 'scale(1.7) rotate(8deg)', opacity: 0 }], 1150);
+  await Promise.all(bits.map((b, i) => { const a = i / 12 * 6.283 + .3, d = (26 + i % 3 * 10) * q; return go(b, [{ ...at(0, 0, 'scale(.3)'), opacity: 0 }, { ...at(Math.cos(a) * d * .6, Math.sin(a) * d * .6, `rotate(${i * 50}deg) scale(1.25)`), opacity: 1, offset: .22 }, { ...at(Math.cos(a) * d, Math.sin(a) * d + 6 * q, `rotate(${i * 75}deg) scale(1)`), opacity: 1, offset: .6 }, { ...at(Math.cos(a) * d * 1.1, Math.sin(a) * d + 26 * q, `rotate(${i * 100}deg) scale(.6)`), opacity: 0 }], 1700, { delay: 280, easing: 'cubic-bezier(.2,.7,.5,1)' }); }));
+  [flare, ...bits].forEach(e => e.remove());
+}
+// One card slides over the table and in behind its category; the ring lights up by a third.
+async function tuck(table, card, cat, nth) {
+  const q = table.clientWidth / 100, r = getComputedStyle(card).getPropertyValue('--r');
+  const tx = cat.offsetLeft + (cat.offsetWidth - card.offsetWidth) / 2 - card.offsetLeft, ty = cat.offsetTop + 3 * q - card.offsetTop, side = ty > 0 ? -14 : 14;
+  card.style.zIndex = 7;
+  await go(card, [at(0, 0), at(0, -5 * q, 'scale(1.06)'), at(tx * .9, ty + side * q, 'scale(1.02)')], 480);
+  card.style.zIndex = 2;
+  await go(card, [at(tx * .9, ty + side * q, 'scale(1.02)'), at(tx, ty, `rotate(${-r}deg) scale(.98)`)], 260);
+  go($$('path', cat)[nth], [{ opacity: .28 }, { opacity: 1 }], 240);
+}
+Object.assign(window.play, { glass, category, shatter, tuck });
+$$('button.table').forEach(table => {
+  const cat = category(table, 'span', 'things that glow', 'glow', 33, 3);
+  const els = [['candle', 'candle', [3, 50, -7]], ['oil lantern', 'lantern', [36.5, 56, 2]], ['firefly', 'firefly', [70, 49, 8]]].map(([n, f, p], i) => glass(table, 'span', n, f, p, 4 + i));
   stage(table, async rest => {
     await rest(1100);
-    const q = table.clientWidth / 100;
-    for (let i = 0; i < 3; i++) {
-      const [, , x, y, r] = cards[i], tx = (50 - 13.5 - x) * q, ty = (6 - y) * q;
-      await go(els[i], [at(0, 0), at(0, -5 * q, 'scale(1.06)'), at(tx * .9, ty + 14 * q, 'scale(1.02)')], 480);
-      els[i].style.zIndex = 2;
-      await go(els[i], [at(tx * .9, ty + 14 * q, 'scale(1.02)'), at(tx, ty, `rotate(${-r}deg) scale(.98)`)], 260);
-      go(arcs[i], [{ opacity: .28 }, { opacity: 1 }], 240);
-      await rest(i < 2 ? 260 : 420);
-    }
-    // the set is whole: it cracks and breaks into light
-    els.forEach(e => go(e, [{ opacity: 1 }, { opacity: 0 }], 120));
-    go(cat, [at(0, 0), { ...at(0, 0, 'scale(1.1)'), opacity: 1, offset: .75 }, { ...at(0, 0, 'scale(1.16)'), opacity: 0 }], 460);
-    go(flare, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .4 }, { transform: 'scale(1.7) rotate(8deg)', opacity: 0 }], 1150);
-    await Promise.all(bits.map((b, i) => { const a = i / 12 * 6.283 + .3, d = (26 + i % 3 * 10) * q; return go(b, [{ ...at(0, 0, 'scale(.3)'), opacity: 0 }, { ...at(Math.cos(a) * d * .6, Math.sin(a) * d * .6, `rotate(${i * 50}deg) scale(1.25)`), opacity: 1, offset: .22 }, { ...at(Math.cos(a) * d, Math.sin(a) * d + 6 * q, `rotate(${i * 75}deg) scale(1)`), opacity: 1, offset: .6 }, { ...at(Math.cos(a) * d * 1.1, Math.sin(a) * d + 26 * q, `rotate(${i * 100}deg) scale(.6)`), opacity: 0 }], 1700, { delay: 280, easing: 'cubic-bezier(.2,.7,.5,1)' }); }));
+    for (let i = 0; i < 3; i++) { await tuck(table, els[i], cat, i); await rest(i < 2 ? 260 : 420); }
+    await shatter(table, cat, els);
     await rest(500);
-    arcs.forEach(a => go(a, [{ opacity: .28 }, { opacity: .28 }], 1));
+    const q = table.clientWidth / 100;
+    $$('path', cat).forEach(a => go(a, [{ opacity: .28 }, { opacity: .28 }], 1));
     go(cat, [{ ...at(0, -8 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 600);
     els.forEach((e, i) => { e.style.zIndex = 4 + i; });
     await Promise.all(els.map((e, i) => go(e, [{ ...at(0, 24 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 620, { delay: 200 + i * 120 })));

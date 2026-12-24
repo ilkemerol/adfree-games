@@ -16,7 +16,6 @@ h2{font-family:"Alfa Slab One",serif;letter-spacing:0!important;font-weight:400!
 .targets button{min-height:46px;padding:4px 16px 6px;border-radius:9px;font:400 16px/1 "Alfa Slab One",serif;color:#3a1c04;background:linear-gradient(100deg,#e9c668,#f6dc8c 45%,#dcae49);box-shadow:inset 0 1px 0 #fff0b8,0 2px 0 #96651f,0 5px 8px rgba(60,28,4,.4);transition:transform .15s}
 .targets button:hover{transform:translateY(-2px)}
 .targets button[aria-pressed=true]{background:#4f2c12;color:#ffe9b8;box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 #f4cf8a}
-.lead{max-width:36em;margin-top:14px;font-weight:600;font-size:1.06em}
 .orders{display:grid;gap:46px;margin-top:36px}
 .orders figcaption{max-width:26em;margin:16px auto 0;font-weight:600}
 .orders b{font-weight:900}
