@@ -3,22 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <title>Política de privacidad de Postlet</title>
   <meta name="description" content="Política de privacidad de Postlet: Practica vocabulario, una app para practicar idiomas de AdFree Games.">
   <link rel="alternate" hreflang="en" href="privacy.html">
   <link rel="alternate" hreflang="tr" href="privacy-tr.html">
   <link rel="alternate" hreflang="ro" href="privacy-ro.html">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="theme-color" content="#f9f2e6">
+  <link rel="icon" href="../img/sign.webp" type="image/webp">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../belge.css">
 </head>
-<body>
+<body class="game doc postlet">
+<a class="skip" href="#text">Saltar al texto</a>
+
+<header lang="en" class="bar" id="top">
+  <a class="brand" href="../" aria-label="AdFree Games, home"><img src="../img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="../tensile/" aria-label="Tensile"><img src="../img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="../tidefill/" aria-label="Tidefill"><img src="../img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="../snugdock/" aria-label="Snugdock"><img src="../img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="../lumiset/" aria-label="Lumiset"><img src="../img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="./" aria-label="Postlet" aria-current="true"><img src="../img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
+
+<div class="strip">
+  <p><a href="./"><img src="../img/icon-postlet.webp" alt="" width="34" height="34">Página de Postlet</a></p>
+  <span class="thing" aria-hidden="true"><img src="../img/postlet/postcard-galata.webp" alt="" width="900" height="600"></span>
+</div>
+
+<div class="page">
+  <section class="top">
   <header>
     <nav class="lang" aria-label="Idioma"><a href="privacy.html" hreflang="en" lang="en">English</a> · <a href="privacy-tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="privacy-ro.html" hreflang="ro" lang="ro">Română</a> · <a href="../index.html">AdFree Games</a></nav>
     <h1>Política de privacidad de Postlet</h1>
     <p class="muted">Última actualización: 23 de diciembre de 2026</p>
   </header>
+  </section>
 
-  <main>
+  <nav class="toc" aria-label="En esta página">
+    <details>
+      <summary>En esta página</summary>
+      <ul>
+        <li><a class="head" href="#summary">Resumen</a></li>
+        <li><a class="head" href="#who-we-are">Quiénes somos</a></li>
+        <li><a class="head" href="#what-we-collect">Qué recopilamos</a></li>
+        <li><a class="head" href="#data-stored-on-your-device-and-in-your-icloud">Datos guardados en tu dispositivo y en tu iCloud</a></li>
+        <li><a class="head" href="#apple-services">Servicios de Apple</a></li>
+        <li><a class="head" href="#why-we-use-the-data-and-the-legal-basis">Para qué usamos los datos y base jurídica</a></li>
+        <li><a class="head" href="#who-processes-the-data">Quién trata los datos</a></li>
+        <li><a class="head" href="#how-long-we-keep-it">Cuánto tiempo los conservamos</a></li>
+        <li><a class="head" href="#your-rights">Tus derechos</a></li>
+        <li><a class="head" href="#children">Menores</a></li>
+        <li><a class="head" href="#security">Seguridad</a></li>
+        <li><a class="head" href="#changes">Cambios</a></li>
+        <li><a class="head" href="#languages">Idiomas</a></li>
+      </ul>
+    </details>
+    <script>if(matchMedia('(min-width:1160px)').matches)(document.querySelector(`.toc [lang="${location.hash.slice(1,3)}"]`)||document.querySelector('.toc details')).open=true</script>
+  </nav>
+
+  <main id="text">
+    <span id="summary"></span>
     <h2>Resumen</h2>
     <ul>
       <li>Postlet no tiene anuncios, ni cuenta, ni inicio de sesión.</li>
@@ -28,10 +74,12 @@
       <li>No vendemos ni compartimos tus datos con fines publicitarios.</li>
     </ul>
 
+    <span id="who-we-are"></span>
     <h2>Quiénes somos</h2>
     <p>Postlet: Practica vocabulario («Postlet») es obra de Ilkem Erol, que desarrolla apps de forma independiente y las publica como AdFree Games. Ilkem Erol es responsable del tratamiento de los datos que se describen aquí.</p>
     <p>Contacto: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
 
+    <span id="what-we-collect"></span>
     <h2>Qué recopilamos</h2>
 
     <h3>Estadísticas de uso (Google Analytics for Firebase)</h3>
@@ -54,22 +102,27 @@
     <h3>Qué no recopilamos</h3>
     <p>No recopilamos tu nombre, número de teléfono, contactos, fotos, cámara, micrófono, ubicación exacta, identificador de publicidad ni datos de pago. Solo recibimos tu dirección de correo si nos escribes.</p>
 
+    <span id="data-stored-on-your-device-and-in-your-icloud"></span>
     <h2>Datos guardados en tu dispositivo y en tu iCloud</h2>
     <p>Tus idiomas, niveles, capítulos, estrellas, sellos, postales, palabras difíciles, preguntas anteriores, ajustes y el estado de la compra se guardan en tu dispositivo. Se conserva una copia en el llavero (Keychain) del dispositivo, así que todo vuelve si eliminas la app y la instalas de nuevo. También se conserva una copia en tu propio iCloud, así que acompaña a tu ID de Apple a un iPhone o iPad nuevo. No podemos ver ninguna de estas copias. Puedes borrar tu progreso por tu cuenta en Ajustes → Restablecer progreso, dentro de la app: esto borra tu progreso en todos los idiomas en este dispositivo, en su copia del llavero y en tu iCloud (tus otros dispositivos con la misma cuenta de Apple harán lo mismo). Tu par de idiomas, los ajustes y el estado de la compra se mantienen.</p>
     <p>La pronunciación usa la voz de tu propio dispositivo (la conversión de texto a voz de iOS). Funciona en el dispositivo; la app no envía audio ni texto para ello.</p>
 
+    <span id="apple-services"></span>
     <h2>Servicios de Apple</h2>
     <p><strong>Compras.</strong> Apple gestiona la compra opcional dentro de la app (Pack completo). Al pago se le aplican las condiciones y la <a href="https://www.apple.com/legal/privacy/">política de privacidad</a> de Apple.</p>
     <p><strong>Game Center (opcional).</strong> Si has iniciado sesión en Game Center, la app envía tu total de estrellas a las clasificaciones de Postlet en Game Center: una clasificación para todos los idiomas y otra para cada idioma que estudias. Apple gestiona Game Center y muestra tu nombre y tu avatar de Game Center a otros usuarios. Junto con tus estrellas, la app envía también el código de país de la región configurada en tu dispositivo (Ajustes de iOS → General → Idioma y región), y Apple lo guarda con tu puntuación en Game Center. Los demás usuarios ven tu país como una bandera junto a tu nombre en la clasificación, y no hay ninguna opción para ocultarlo; la app no usa los servicios de localización para esto. Si lo permites en iOS, la app lee tu lista de amigos de Game Center en tu dispositivo solo para mostrar la pestaña Amigos; no guarda la lista ni nos la envía. Puedes cerrar sesión o cambiar esto en la app Ajustes de iOS, en Game Center. Al restablecer tu progreso en la app, tus estrellas de Game Center también vuelven a 0.</p>
 
+    <span id="why-we-use-the-data-and-the-legal-basis"></span>
     <h2>Para qué usamos los datos y base jurídica</h2>
     <p>Usamos las estadísticas de uso para entender qué lecciones son demasiado difíciles o demasiado fáciles, qué pares de idiomas se usan y cómo mejorar la app. Usamos los informes de fallos para encontrar y corregir errores. No usamos los datos para publicidad ni para elaborar perfiles, y no intentamos identificarte.</p>
     <p>Para los usuarios del Espacio Económico Europeo, el Reino Unido y Suiza, la base jurídica es nuestro interés legítimo en mantener la app estable y mejorarla (RGPD, artículo 6, apartado 1, letra f). Para los usuarios de Turquía, la base jurídica es el interés legítimo del responsable del tratamiento conforme al artículo 5(2)(f) de la KVKK. Los datos son seudónimos y no se usan para publicidad. Para los avisos de contenido que nos envías por correo, la base jurídica es el mismo interés legítimo en corregir las lecciones y responderte.</p>
 
+    <span id="who-processes-the-data"></span>
     <h2>Quién trata los datos</h2>
     <p>Google (Google LLC y, para los usuarios de Europa, Google Ireland Limited) trata por nosotros las estadísticas de uso y los informes de fallos conforme a sus condiciones de Firebase y Google Analytics. Google puede tratar los datos en Estados Unidos y en otros países, conforme a sus condiciones de protección de datos para transferencias internacionales. Consulta <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
     <p>No compartimos los datos con nadie más.</p>
 
+    <span id="how-long-we-keep-it"></span>
     <h2>Cuánto tiempo los conservamos</h2>
     <ul>
       <li>Estadísticas de uso: los datos de eventos y de usuario en Google Analytics se conservan 2 meses y después se eliminan automáticamente. Los informes agregados, sin datos de usuarios concretos, pueden conservarse más tiempo.</li>
@@ -78,6 +131,7 @@
       <li>Progreso en tu dispositivo, en el llavero y en tu iCloud: estas copias permanecen después de eliminar la app, hasta que restableces tu progreso en la app. Después de restablecerlo, tu par de idiomas, los ajustes y el estado de la compra siguen en estas copias.</li>
     </ul>
 
+    <span id="your-rights"></span>
     <h2>Tus derechos</h2>
     <p>Según dónde vivas, puedes pedir acceder a tus datos, corregirlos o eliminarlos, limitar su uso u oponerte a él, y recibir una copia. En la UE y en el Reino Unido también puedes presentar una reclamación ante tu autoridad de protección de datos. En Turquía tienes los derechos del artículo 11 de la Ley n.º 6698 de protección de datos personales (KVKK). Nosotros no podemos ver ni eliminar las copias de tu progreso que hay en el llavero del dispositivo y en tu iCloud. Ese progreso lo borras tú en Ajustes → Restablecer progreso, dentro de la app.</p>
     <p>Para ejercer estos derechos, escríbenos a la dirección indicada arriba.</p>
@@ -88,22 +142,39 @@
       <li><strong>Escríbenos.</strong> No sabemos quién eres, así que normalmente no podemos encontrar tus registros de uso por nombre o correo. Dinos la fecha aproximada en que instalaste la app y el modelo de tu dispositivo, y haremos lo que podamos con las estadísticas de uso y los informes de fallos. Los correos con avisos de contenido que nos hayas enviado se eliminan si lo pides. Respondemos en un plazo de 30 días.</li>
     </ul>
 
+    <span id="children"></span>
     <h2>Menores</h2>
     <p>Postlet está pensada para el público general. No está dirigida a menores de 13 años. No recopilamos a sabiendas información personal de menores de 13 años ni de menores que no alcancen la edad de consentimiento digital de su país (entre 13 y 16 años en la UE). La app no tiene anuncios, ni chat, ni cuenta, y las estadísticas de uso que envía son seudónimas.</p>
     <p>Si eres madre, padre o tutor legal y crees que tu hijo o hija nos ha enviado información personal, escríbenos y la eliminaremos.</p>
 
+    <span id="security"></span>
     <h2>Seguridad</h2>
     <p>Los datos que se envían a Google van cifrados en tránsito. Solo accedemos a la consola de Firebase con una cuenta protegida.</p>
 
+    <span id="changes"></span>
     <h2>Cambios</h2>
     <p>Si cambiamos esta política, actualizaremos esta página y la fecha que aparece arriba.</p>
 
+    <span id="languages"></span>
     <h2>Idiomas</h2>
     <p>Esta política está disponible en <a href="privacy.html" hreflang="en" lang="en">inglés</a>, <a href="privacy-tr.html" hreflang="tr" lang="tr">turco</a>, <a href="privacy-ro.html" hreflang="ro" lang="ro">rumano</a> y español. Si hay diferencias, prevalece la versión en inglés.</p>
   </main>
 
+  <section class="last">
   <footer>
     <p>&copy; 2026 Ilkem Erol · AdFree Games · <a href="support.html">Soporte</a></p>
   </footer>
+  </section>
+</div>
+
+<footer lang="en" class="desk small">
+  <p>Questions about Postlet reach the person who makes it: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="../">All games</a></li>
+  </ul>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
 </body>
 </html>

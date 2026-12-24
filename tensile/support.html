@@ -3,42 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <title>Tensile Support</title>
   <meta name="description" content="Help and contact for Tensile, a puzzle game by AdFree Games.">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="theme-color" content="#e9b368">
+  <link rel="icon" href="../img/sign.webp" type="image/webp">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../belge.css">
 </head>
-<body>
+<body class="game doc tensile">
+<a class="skip" href="#text">Skip to the text</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="../" aria-label="AdFree Games, home"><img src="../img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="./" aria-label="Tensile" aria-current="true"><img src="../img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="../tidefill/" aria-label="Tidefill"><img src="../img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="../snugdock/" aria-label="Snugdock"><img src="../img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="../lumiset/" aria-label="Lumiset"><img src="../img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="../postlet/" aria-label="Postlet"><img src="../img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
+
+<div class="strip">
+  <p><a href="./"><img src="../img/icon-tensile.webp" alt="" width="34" height="34">Tensile game page</a></p>
+  <span class="thing" aria-hidden="true"><i></i><img src="../img/tensile/nail-1.webp" alt="" width="140" height="140"><img src="../img/tensile/nail-3.webp" alt="" width="140" height="140"></span>
+</div>
+
+<div class="page">
+  <section class="top">
   <header>
     <nav class="lang" aria-label="Language"><a href="#tr" lang="tr">Türkçe</a> · <a href="../index.html">AdFree Games</a></nav>
     <h1>Tensile Support</h1>
   </header>
+    <p class="acts"><a class="get" href="mailto:ilkem.erol@hotmail.com?subject=Tensile%20support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17A1.5 1.5 0 0 1 22 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5v-11A1.5 1.5 0 0 1 3.5 5Z"/><path d="m3 7 9 6.5L21 7" fill="none" stroke-width="1.8"/></svg>ilkem.erol@hotmail.com</a></p>
+  </section>
 
-  <main>
+  <nav class="toc" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <ul>
+        <li><a class="head" href="#en-contact">Contact</a></li>
+        <li><a href="#en-how-does-energy-work">How does energy work?</a></li>
+        <li><a href="#en-how-do-i-restore-my-purchase">How do I restore my purchase?</a></li>
+        <li><a href="#en-how-does-game-center-work">How does Game Center work?</a></li>
+        <li><a href="#en-can-i-turn-off-motion-and-animations">Can I turn off motion and animations?</a></li>
+        <li><a href="#en-does-it-work-offline">Does it work offline?</a></li>
+        <li><a href="#en-will-i-lose-my-progress">Will I lose my progress?</a></li>
+        <li><a class="head" href="#en-data">Your data</a></li>
+      </ul>
+    </details>
+    <details lang="tr">
+      <summary>Bu sayfada</summary>
+      <ul>
+        <li><a class="head" href="#tr-contact">Türkçe: İletişim</a></li>
+        <li><a href="#tr-enerji-nasil-calisir">Enerji nasıl çalışır?</a></li>
+        <li><a href="#tr-satin-alimimi-nasil-geri-yuklerim">Satın alımımı nasıl geri yüklerim?</a></li>
+        <li><a href="#tr-game-center-nasil-calisir">Game Center nasıl çalışır?</a></li>
+        <li><a href="#tr-hareketi-ve-animasyonlari-kapatabilir-miyim">Hareketi ve animasyonları kapatabilir miyim?</a></li>
+        <li><a href="#tr-cevrimdisi-calisir-mi">Çevrimdışı çalışır mı?</a></li>
+        <li><a href="#tr-ilerlemem-kaybolur-mu">İlerlemem kaybolur mu?</a></li>
+        <li><a class="head" href="#tr-data">Verilerin</a></li>
+      </ul>
+    </details>
+    <script>if(matchMedia('(min-width:1160px)').matches)(document.querySelector(`.toc [lang="${location.hash.slice(1,3)}"]`)||document.querySelector('.toc details')).open=true</script>
+  </nav>
+
+  <main id="text">
     <section aria-labelledby="en-contact">
       <h2 id="en-contact">Contact</h2>
       <p>Found a bug, or have a question? Email <a href="mailto:ilkem.erol@hotmail.com?subject=Tensile%20support">ilkem.erol@hotmail.com</a>. Please include your device model, iOS version and the game version (shown in the App Store). We usually reply within a few days.</p>
 
+      <span id="en-questions"></span>
       <h2>Frequently asked questions</h2>
 
+      <span id="en-how-does-energy-work"></span>
       <h3>How does energy work?</h3>
       <p>You have up to 5 energy. You get 1 back every 15 minutes, up to 5. Winning a level costs nothing. You lose 1 energy when a level fails (three wrong joins), when you use Refresh to clear the board, or when you reset a started level that has mistakes. The one-time Unlimited Energy &amp; Extras purchase gives unlimited energy.</p>
 
+      <span id="en-how-do-i-restore-my-purchase"></span>
       <h3>How do I restore my purchase?</h3>
       <p>Open Settings in the game and tap <strong>Restore purchases</strong>. Use the same Apple ID that you used to buy, and make sure you are online. The unlock then works offline on that device.</p>
 
+      <span id="en-how-does-game-center-work"></span>
       <h3>How does Game Center work?</h3>
       <p>Tap the trophy on the menu to see the leaderboard. The game does not open a sign-in window: to take part, sign in under iOS Settings &gt; Game Center. Your score is your level and your stars. To stop sharing it, sign out of Game Center in iOS Settings. Resetting your progress in the game also sets your Game Center score back to Level 1 and 0 stars.</p>
 
+      <span id="en-can-i-turn-off-motion-and-animations"></span>
       <h3>Can I turn off motion and animations?</h3>
       <p>Yes. Tensile follows the iOS setting <strong>Settings &gt; Accessibility &gt; Motion &gt; Reduce Motion</strong>. With it on, the game shortens or removes most movement. Sound, music and haptics each have their own switch in the game's Settings.</p>
 
+      <span id="en-does-it-work-offline"></span>
       <h3>Does it work offline?</h3>
       <p>Yes, the whole game works offline. You need the internet only to buy or restore the unlock and to use Game Center. Usage statistics and crash reports are sent later, when you are online.</p>
 
+      <span id="en-will-i-lose-my-progress"></span>
       <h3>Will I lose my progress?</h3>
       <p>Not if you stay signed in to the same Apple ID. Progress is saved on your device, in the device Keychain and in your own iCloud. If you delete the game and install it again, or move to a new iPhone with the same Apple ID, your progress comes back. We cannot see these copies. To erase your progress yourself, use Settings → Reset progress in the game.</p>
 
+      <span id="en-data"></span>
       <h2>Your data</h2>
       <p>To see what the game collects, read the <a href="privacy.html">Privacy Policy</a>. To ask for your data to be deleted, email us at the address above with the subject "Data deletion". Because the game has no account, we cannot find you by name or email, so tell us the approximate install date and your device model. Deleting the app resets its identifiers; the saved progress stays in the Keychain and in your iCloud; to erase it, use Settings → Reset progress in the game first. We answer within 30 days.</p>
     </section>
@@ -49,33 +111,54 @@
       <h2 id="tr-contact">Türkçe: İletişim</h2>
       <p>Hata mı buldun, sorun mu var? <a href="mailto:ilkem.erol@hotmail.com?subject=Tensile%20destek">ilkem.erol@hotmail.com</a> adresine yaz. Cihaz modelini, iOS sürümünü ve oyun sürümünü (App Store'da görünür) ekle. Genelde birkaç gün içinde yanıt veririz.</p>
 
+      <span id="tr-questions"></span>
       <h2>Sık sorulan sorular</h2>
 
+      <span id="tr-enerji-nasil-calisir"></span>
       <h3>Enerji nasıl çalışır?</h3>
       <p>En çok 5 enerjin olur. Her 15 dakikada 1 enerji geri gelir, 5'e kadar. Bölüm kazanmak enerji harcamaz. Bölüm başarısız olunca (üç hatalı birleştirme), Yenile ile tahtayı temizleyince ya da hatalı başlamış bir bölümü sıfırlayınca 1 enerji gider. Tek seferlik Sınırsız Enerji ve Ekstralar satın alımı sınırsız enerji verir.</p>
 
+      <span id="tr-satin-alimimi-nasil-geri-yuklerim"></span>
       <h3>Satın alımımı nasıl geri yüklerim?</h3>
       <p>Oyunda Ayarlar'ı aç ve <strong>Satın alımları geri yükle</strong>'ye dokun. Satın aldığın Apple kimliğini kullan, internete bağlı ol. Kilit sonra o cihazda çevrimdışı da çalışır.</p>
 
+      <span id="tr-game-center-nasil-calisir"></span>
       <h3>Game Center nasıl çalışır?</h3>
       <p>Sıralamayı görmek için menüdeki kupaya dokun. Oyun giriş penceresi açmaz: katılmak için iOS Ayarlar &gt; Game Center'dan giriş yap. Skorun bölümün ve yıldızlarındır. Paylaşmayı bırakmak için iOS Ayarlar'da Game Center'dan çıkış yap. Oyunda ilerlemeni sıfırlamak Game Center skorunu da Bölüm 1'e ve 0 yıldıza indirir.</p>
 
+      <span id="tr-hareketi-ve-animasyonlari-kapatabilir-miyim"></span>
       <h3>Hareketi ve animasyonları kapatabilir miyim?</h3>
       <p>Evet. Tensile iOS'taki <strong>Ayarlar &gt; Erişilebilirlik &gt; Hareket &gt; Hareketi Azalt</strong> ayarına uyar. Açıkken oyun hareketlerin çoğunu kısaltır ya da kaldırır. Ses, müzik ve titreşimin oyunun Ayarlar'ında ayrı düğmeleri vardır.</p>
 
+      <span id="tr-cevrimdisi-calisir-mi"></span>
       <h3>Çevrimdışı çalışır mı?</h3>
       <p>Evet, oyunun tamamı çevrimdışı çalışır. İnternet yalnız kilidi almak ya da geri yüklemek ve Game Center için gerekir. Kullanım istatistikleri ve çökme raporları sonra, çevrimiçi olunca gönderilir.</p>
 
+      <span id="tr-ilerlemem-kaybolur-mu"></span>
       <h3>İlerlemem kaybolur mu?</h3>
       <p>Aynı Apple kimliğiyle kaldığın sürece kaybetmezsin. İlerleme cihazında, cihazın anahtar zincirinde (Keychain) ve kendi iCloud'unda saklanır. Oyunu silip yeniden kurarsan ya da aynı Apple kimliğiyle yeni iPhone'a geçersen ilerlemen geri gelir. Bu kopyaları göremeyiz. İlerlemeni kendin silmek için oyunda Ayarlar → İlerlemeyi sıfırla seçeneğini kullan.</p>
 
+      <span id="tr-data"></span>
       <h2>Verilerin</h2>
       <p>Oyunun ne topladığını görmek için <a href="privacy-tr.html">Gizlilik Politikası</a>'nı oku. Verilerinin silinmesini istemek için yukarıdaki adrese "Veri silme" konusuyla yaz. Oyunda hesap olmadığı için seni ad ya da e-postayla bulamayız, bu yüzden yaklaşık kurulum tarihini ve cihaz modelini yaz. Uygulamayı silmek kimliklerini sıfırlar; kayıtlı ilerlemen anahtar zincirinde ve iCloud'unda kalır; silmek için önce oyunda Ayarlar → İlerlemeyi sıfırla seçeneğini kullan. 30 gün içinde yanıt veririz.</p>
     </section>
   </main>
 
+  <section class="last">
   <footer>
     <p>&copy; 2026 Ilkem Erol · AdFree Games · <a href="privacy.html">Privacy Policy</a> · <a href="privacy-tr.html" lang="tr">Gizlilik Politikası</a></p>
   </footer>
+  </section>
+</div>
+
+<footer class="desk small">
+  <p>Questions about Tensile reach the person who makes it: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="../">All games</a></li>
+  </ul>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
 </body>
 </html>
