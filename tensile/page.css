@@ -5,7 +5,7 @@ h2{font-family:"Alfa Slab One",serif;letter-spacing:0!important;font-weight:400!
 .plank+.plank::before,.take::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:linear-gradient(rgba(24,10,2,.62),transparent)}
 .plank::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:linear-gradient(rgba(255,226,168,.55) 0 2px,rgba(70,34,8,.72) 3px,rgba(48,22,4,.9))}
 .light{margin-top:-66px;padding:92px 0 74px;color:#2b1402;background-image:url(../img/tensile/bench.webp);background-position:40% 0}
-.mid{padding:74px 0 84px;color:#fff3df;background-image:url(../img/tensile/bench-3.webp);background-position:70% 0;text-shadow:0 1px 2px rgba(50,22,2,.6)}
+.mid{padding:74px 0 84px;color:#fff3df;background-image:linear-gradient(rgba(58,26,6,.34),rgba(58,26,6,.34)),url(../img/tensile/bench-3.webp);background-position:0 0,70% 0;background-size:auto,clamp(880px,62vw,1180px) auto;text-shadow:0 1px 2px rgba(50,22,2,.6)}
 .deep{padding:74px 0 60px;color:#fff3df;background-image:url(../img/tensile/bench-5.webp);background-position:10% 0}
 .top{display:grid;gap:48px}
 .top .say{position:relative;isolation:isolate}

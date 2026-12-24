@@ -1,5 +1,5 @@
 // Makes every picture of the studio sign from one drawing: node tools/brand.mjs
-//   in:  tools/sign.webp (the sign, transparent, about 1000 px), img/star.svg (the star on buttons and the gold tile)
+//   in:  tools/sign.webp (the sign, transparent, about 1000 px)
 //   out: img/sign.webp, img/favicon.png, img/touch-icon.png, img/og/*.jpg
 // Needs Node 22 or later and Google Chrome (set CHROME if it is not in /Applications). Nothing to install.
 import { spawn } from 'node:child_process';

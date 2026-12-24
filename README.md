@@ -21,13 +21,13 @@ The addresses of the support and privacy pages are in the App Store. Do not rena
 - `site.css`: the studio (bar, gold button, footer), the worlds of the home page, and the parts the game pages share
 - `site.js`: the small pieces of play. Game pages use them through `window.play`
 - `belge.css`: the support and privacy pages
-- `img/`: `sign.webp`, icons and `star.svg` for every page; one folder per game; `og/` for shared links
+- `img/`: `sign.webp` and the game icons for every page; one folder per game; `og/` for shared links
 - `font/`: Nunito, Alfa Slab One, Righteous, Fraunces, Caveat (all SIL Open Font License, texts alongside)
 - `sitemap.xml`: add a line for every new page
 
 ## Common changes
 
-- **New drawing of the studio sign:** replace `tools/sign.webp` (transparent, about 1000 px) and, if the star changed, `img/star.svg`. Then run `node tools/brand.mjs`. It makes the sign, the favicon, the touch icon and the pictures for shared links. It needs Node 22 and Google Chrome.
+- **New drawing of the studio sign:** replace `tools/sign.webp` (transparent, about 1000 px), then run `node tools/brand.mjs`. It makes the sign, the favicon, the touch icon and the pictures for shared links. It needs Node 22 and Google Chrome.
 - **Lumiset is out:** replace the "Coming soon to the App Store" lines in `index.html` and `lumiset/index.html` (two places), and "Coming soon" in the list of worlds at the end of the other game pages, with the store button.
 - **A new language in Postlet:** add it to `languages` in `postlet/page.js`, and change the sentences in `index.html` and `postlet/index.html`.
 - **A store link** opens in a new tab: `target="_blank" rel="noopener"` and a hidden "(opens in a new tab)".
