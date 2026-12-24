@@ -81,6 +81,7 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .block img{position:absolute;left:14%;top:-4%;width:72%;filter:drop-shadow(0 .05em .1em rgba(23,34,63,.4))}
 .block.tall img{left:26%;top:-46%;width:54%;transform:rotate(7deg)}
 .block.mail img{left:10%;top:9%;width:80%;border:calc(var(--u)*.03) solid #fffaf0;border-radius:3px;transform:rotate(-7deg)}
+.block img[src*=stone]{left:21%;top:5%;width:58%}
 .rope-block img{width:40%;left:4%;top:28%}
 .rope-block img+img{left:55%;top:8%}
 .rope-block i{position:absolute;left:22%;top:37%;width:55%;height:calc(var(--u)*.13);background:url(img/tensile/rope.webp) 0/auto 100%;transform:rotate(-21deg);filter:drop-shadow(0 .1em .1em rgba(23,34,63,.35))}
@@ -184,7 +185,24 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .floor h2 img{width:min(78vw,430px)}
 .dock .line{font-family:Righteous,sans-serif}
 
-/* Lumiset: a glass slab laid over the hangar floor */
+/* Rakestone: a wall comes in from the hangar's edge. --c is one cell of the game */
+.rake{--c:clamp(50px,5vw,72px);color:#2c2a25;margin-top:-96px;padding:calc(var(--c)*2.93 + 40px) 0 158px;background:url(img/rakestone/ground.webp) 50% 50%/100% 100%;z-index:2}
+.drive{position:absolute;inset:0 0 auto;height:calc(var(--c)*2.935);background:url(img/rakestone/edge.webp) calc(50% + var(--c)*2) 0/calc(var(--c)*12) auto repeat-x;box-shadow:0 -10px 24px rgba(4,6,22,.5)}
+.drive::after{content:"";position:absolute;inset:calc(100% - var(--c)*.1) 0 auto;z-index:-1;height:calc(var(--c)*.5);background:linear-gradient(rgba(44,50,30,.5),rgba(44,50,30,.16) 45%,transparent)}
+.rake .in{display:grid;gap:34px}
+.rake .line{font-weight:900;letter-spacing:-.015em}
+.rake .line span{display:block;text-wrap:balance}
+.rake .soon{border-color:#494b4c;background:rgba(251,238,226,.75)}
+.pit{position:relative;width:100%;max-width:470px;margin:0 auto;aspect-ratio:648/748;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.pit:active{cursor:grabbing}
+.pit canvas,.pit noscript img{position:absolute;left:-4.01%;top:-3.476%;width:108.02%;height:106.95%;max-width:none}
+.pit button{position:absolute;cursor:inherit;touch-action:pan-y;border-radius:14px}
+.pit .w0,.pit .w1{left:11.4%;width:77.2%;height:max(9.9%,46px);touch-action:none}
+.pit .w2,.pit .w3{top:9.9%;height:80.2%;width:max(11.4%,46px)}
+.pit .w0{top:0}.pit .w1{bottom:0}.pit .w2{left:0}.pit .w3{right:0}
+.pit :focus-visible{outline:4px solid #fff;outline-offset:-4px;box-shadow:0 0 0 3px #17223f,inset 0 0 0 7px #17223f}
+
+/* Lumiset: a glass slab laid over the ground below */
 .glass-top{position:relative;z-index:3;margin-top:-96px;--cut:26px;clip-path:polygon(0 var(--cut),var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
   background:linear-gradient(rgba(214,206,255,.30),rgba(200,190,250,.46) 78px,transparent 78px)}
 .glass{color:#1e1a4a;padding:100px 0 54px}
@@ -285,6 +303,9 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
   .slab{margin-top:232px;padding:88px 40px 36px}
   .slab h2{left:28px;top:-72px}
   .floor{grid-template-columns:1fr 1.08fr;gap:70px;padding-top:40px;padding-bottom:180px}
+  .rake{padding:calc(var(--c)*2.93 + 78px) 0 200px}
+  .rake .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:70px;align-items:center}
+  .pit{max-width:520px}
   .glass-top{--cut:44px}
   .glass{padding:150px 0 110px}
   .glass .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
@@ -327,6 +348,8 @@ dt{font-weight:900}dd{margin:0}
 .d-sea a>img{width:120px}
 .d-space a{background:#070a18 url(img/snugdock/stars.webp) 50%/700px;color:#f3f5ff;box-shadow:inset 0 9px 0 -3px #c3683a,inset 0 14px 0 -3px #5e74b8}.d-space b{font-family:Righteous}
 .d-space a>img{width:92px;rotate:14deg;right:14%}
+.d-stone a{background:linear-gradient(transparent 6%,rgba(251,238,226,.93) 40%),url(img/rakestone/gravel.webp) 0 0/216px;color:#2c2a25}.d-stone b{font-weight:900}
+.d-stone a>img{width:150px;filter:drop-shadow(0 8px 6px rgba(58,66,40,.5))}
 .d-glass a{background:url(img/lumiset/glow.webp) 0 30%/cover;color:#1e1a4a;box-shadow:inset 0 3px 0 #fff,inset 0 12px 0 rgba(255,255,255,.4)}.d-glass b{font-weight:900}
 .d-glass a>img{width:130px;filter:drop-shadow(0 8px 8px rgba(50,32,130,.4))}
 .d-paper a{background:repeating-linear-gradient(#f9f2e6 0 31px,#e3d5bd 31px 32px);color:#3a3530}.d-paper b{font-family:Fraunces;font-weight:600}
@@ -343,12 +366,13 @@ dt{font-weight:900}dd{margin:0}
   .take{padding:110px 0}
   .take .in{grid-template-columns:1fr 1.2fr;gap:90px}
   .doors ul{flex-direction:row}
-  .doors li{flex:1}.doors .d-space{flex:1.25}.doors .d-paper{flex:1.15}
-  .doors a{min-height:400px;padding:36px 32px;justify-content:flex-end}
+  .doors li{flex:1;min-width:0}.doors li:first-child{min-width:calc(max(14px,50vw - 548px) + 160px)}.doors b{font-size:clamp(25px,2.5vw,32px)}.doors .d-space{flex:1.25}.doors .d-paper{flex:1.15}
+  .doors a{min-height:400px;padding:36px clamp(14px,2.2vw,32px);justify-content:flex-end}
+  .d-glass a{background:linear-gradient(transparent 50%,rgba(240,235,255,.5) 72%),url(img/lumiset/glow.webp) 0 30%/cover}
   .doors li:first-child a{padding-left:max(32px,calc(50vw - 548px))}
   .doors a>img,.doors .rope-block{right:50%;translate:50% -50%;top:36%}
   .doors .rope-block{width:200px;--u:200px;height:150px}
-  .d-sea a>img{width:170px}.d-space a>img{width:120px}.d-glass a>img{width:170px}.d-paper a>img{width:240px}
+  .d-sea a>img{width:170px}.d-space a>img{width:120px}.d-stone a>img{width:min(200px,14.5vw)}.d-glass a>img{width:170px}.d-paper a>img{width:min(240px,17vw)}
 }
 /* the hangar keeps the picture's own sharpness: on wide screens it is an opening in a steel wall */
 @media(min-width:1206px){
@@ -356,7 +380,7 @@ dt{font-weight:900}dd{margin:0}
   .dock::before{left:0;background-position:100% 0;box-shadow:inset -5px 0 0 #7f92cc,inset -11px 0 0 #b85f36,inset -14px 0 0 #1b2147,14px 0 26px rgba(4,6,22,.6)}
   .dock::after{right:0;box-shadow:inset 5px 0 0 #7f92cc,inset 11px 0 0 #b85f36,inset 14px 0 0 #1b2147,-14px 0 26px rgba(4,6,22,.6)}
 }
-.early :is(.space,.planet i,.floor,.glass-top,.dock)::before,.early .dock::after,.early :is(.space,.planet i,.cat){background-image:none!important}
+.early :is(.space,.planet i,.floor,.glass-top,.dock)::before,.early .dock::after,.early :is(.space,.planet i,.cat,.rake,.drive){background-image:none!important}
 
 /* 404: the gold tile lies on the bench */
 .lost main,.lost .bench{min-height:0}

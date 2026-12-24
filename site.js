@@ -192,6 +192,10 @@ $$('.hangar').forEach(h => {
   new IntersectionObserver(([e]) => { on = e.isIntersecting; draw(); }, { rootMargin: '20%' }).observe(h);
 });
 
+/* ---------- Rakestone ---------- */
+// The board has its own file and pictures: they come when it is near the screen.
+if ($('.pit')) { const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); document.body.append(Object.assign(document.createElement('script'), { src: `${base}rakestone/board.js` })); }, { rootMargin: '700px' }); near.observe($('.pit')); }
+
 /* ---------- Lumiset ---------- */
 const glass = (table, tag, name, file, [x, y, r], z) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="gc" style="--x:${x};--y:${y};--r:${r};z-index:${z}"><b>${name}</b><img src="${base}img/lumiset/card-${file}.webp" alt="" loading="lazy"></${tag}>`);
 const category = (table, tag, name, symbol, x, y) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="cat ${symbol}" style="z-index:3;left:${x}cqw;top:${y}cqw"><b>${name}</b><span class="orb"><img src="${base}img/lumiset/${symbol}-symbol.webp" alt="" loading="lazy"><svg viewBox="0 0 100 100"><path d="M58 6A45 45 0 0 1 93 64"/><path d="M85 78A45 45 0 0 1 15 78"/><path d="M7 64A45 45 0 0 1 42 6"/></svg></span></${tag}>`);

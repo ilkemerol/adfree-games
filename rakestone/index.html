@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rakestone: Stone Sweep Puzzle, by AdFree Games</title>
+<meta name="description" content="You never touch the stones. You drive the edge. 500 levels, no ads, plays offline. Coming soon to the App Store.">
+<meta name="theme-color" content="#3a3b3a">
+<link rel="canonical" href="https://ilkemerol.github.io/adfree-games/rakestone/">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdFree Games">
+<meta property="og:title" content="Rakestone: Stone Sweep Puzzle">
+<meta property="og:description" content="You never touch the stones. You drive the edge. 500 levels, no ads, plays offline. Coming soon to the App Store.">
+<meta property="og:url" content="https://ilkemerol.github.io/adfree-games/rakestone/">
+<meta property="og:image" content="https://ilkemerol.github.io/adfree-games/img/og/rakestone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rakestone: a wall pushed into a gravel board, with red, blue and yellow stones in front of it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body class="game">
+<a class="skip" href="#play">Skip to the board</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="../" aria-label="AdFree Games, home"><img src="../img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="../tensile/" aria-label="Tensile"><img src="../img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="../tidefill/" aria-label="Tidefill"><img src="../img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="../snugdock/" aria-label="Snugdock"><img src="../img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="./" aria-label="Rakestone" aria-current="page"><img src="../img/icon-rakestone.webp" alt="" width="34" height="34"></a>
+    <a href="../lumiset/" aria-label="Lumiset"><img src="../img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="../postlet/" aria-label="Postlet"><img src="../img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
+
+<main>
+  <section class="yard" id="play" aria-labelledby="name">
+    <span class="drive" aria-hidden="true"></span>
+    <div class="in">
+      <div class="say">
+        <h1 id="name"><img src="../img/rakestone/logo.webp" alt="Rakestone" width="840" height="300"></h1>
+        <p class="line"><span>You never touch the stones.</span> <span>You drive the edge.</span></p>
+        <p>Every side of the board is a wall with colored openings. Pull one in: a stone that lines up with the opening of its own color goes through, and all the others are pushed, and push each other.</p>
+        <p class="acts"><span class="soon">Coming soon to the App Store</span></p>
+        <p class="facts">No ads. 500 levels. Plays offline.</p>
+      </div>
+      <div>
+        <div class="pit" data-levels="1 2 3 4 5" data-still="2 3" role="group" aria-label="A Rakestone board. Pull a wall in: a stone that meets the opening of its own color leaves, the others are pushed."><noscript><img src="../img/rakestone/still.webp" alt="" width="1000" height="1143"></noscript></div>
+        <p class="hint" role="status"></p>
+        <div class="levels" role="group" aria-label="Pick a level"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="far" aria-labelledby="t-far">
+    <div class="in">
+      <h2 id="t-far">How far? You decide.</h2>
+      <p class="lead">The wall stops where you stop, and the stones stay where it leaves them. Here is one pull from the right, at two moments.</p>
+      <div class="moments">
+        <figure><img src="../img/rakestone/two-cells.webp" alt="A board with the right wall two cells in. Six stones are left in front of it." width="800" height="908" loading="lazy">
+          <figcaption><b>Two cells in,</b> the stones stand close together and all six are still there.</figcaption></figure>
+        <figure><img src="../img/rakestone/four-cells.webp" alt="The same board with the right wall four cells in. Three stones are left." width="800" height="908" loading="lazy">
+          <figcaption><b>Four cells in,</b> three have left through the openings on the far side. The other three wait for your next pull.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="themes" aria-labelledby="t-themes" data-theme="gravel">
+    <span class="skies" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <div class="in">
+      <div class="say">
+        <h2 id="t-themes">Four themes, one rule</h2>
+        <p>The colors change, the symbols do not: two lines stay two lines. Gravel Garden is there from the start. Ice Rink, Lawn and Pink Salt come with the Full Pack, the one optional purchase.</p>
+        <div class="dial" role="group" aria-label="Theme of the board">
+          <button type="button" data-to="gravel" aria-pressed="true">Gravel Garden</button>
+          <button type="button" data-to="ice" aria-pressed="false">Ice Rink</button>
+          <button type="button" data-to="lawn" aria-pressed="false">Lawn</button>
+          <button type="button" data-to="salt" aria-pressed="false">Pink Salt</button>
+        </div>
+      </div>
+      <div class="looks4">
+        <img src="../img/rakestone/theme-gravel.webp" alt="The same board in the Gravel Garden theme: pale gravel, a graphite wall." width="800" height="908" loading="lazy">
+        <img src="../img/rakestone/theme-ice.webp" alt="The same board in the Ice Rink theme: frosted ice, a steel blue wall." width="800" height="908" loading="lazy">
+        <img src="../img/rakestone/theme-lawn.webp" alt="The same board in the Lawn theme: mown grass, a green wall." width="800" height="908" loading="lazy">
+        <img src="../img/rakestone/theme-salt.webp" alt="The same board in the Pink Salt theme: white salt, a plum wall." width="800" height="908" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="looks" aria-labelledby="look">
+    <h2 class="in" id="look">A few boards, in mid-pull</h2>
+    <ul class="posters" tabindex="0" aria-labelledby="look">
+      <li><img src="../img/rakestone/screen-1.webp" alt="Screenshot: the top wall is in, a yellow stone goes through its opening and five stones are pushed. Caption: You never touch the stones. You drive the edge. No ads." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/rakestone/screen-2.webp" alt="Screenshot: two boards, one above the other, with the right wall of both pulled in at once. Caption: One pull, two walls." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/rakestone/screen-3.webp" alt="Screenshot: the same pull after two cells and after four. Caption: How far? You decide." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/rakestone/screen-5.webp" alt="Screenshot: stones leave as feathers, soap foam and glass shards. Caption: Twelve effects, one stone. 10 effects with a one-time purchase." width="800" height="1738" loading="lazy"></li>
+      <li><img src="../img/rakestone/screen-6.webp" alt="Screenshot: a round board with the bottom wall pulled in. Caption: No ads. Plays offline." width="800" height="1738" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <section class="take" aria-labelledby="t-take">
+    <div class="in">
+      <div class="say">
+        <img class="appicon" src="../img/rakestone/icon.webp" alt="" width="512" height="512" loading="lazy">
+        <h2 id="t-take">The gravel is raked, the stones are nearly set</h2>
+        <p class="acts"><span class="soon">Coming soon to the App Store</span></p>
+        <p class="acts"><a class="more" href="support.html">Rakestone support</a> <a class="more" href="privacy.html">Privacy policy</a></p>
+      </div>
+      <dl>
+        <div><dt>Ads</dt><dd>None at all</dd></div>
+        <div><dt>Price</dt><dd>Free. The Full Pack is one optional purchase, and every level is free without it.</dd></div>
+        <div><dt>Energy</dt><dd>You hold up to 5. Clearing a level costs nothing. A lost level or a Restart costs 1, and so does leaving a level for another one after half of its moves. 1 comes back every 15 minutes. The Full Pack makes it unlimited.</dd></div>
+        <div><dt>Moves</dt><dd>Every pull that moves a stone counts, and there is no clock. The fewer you use, the more stars you get.</dd></div>
+        <div><dt>If you lose</dt><dd>The same board comes back. A try ends when the moves run out, or when the game sees that a stone can no longer get out.</dd></div>
+        <div><dt>Levels</dt><dd>500, on rectangles, L, U and H shapes, round boards and two gardens at once</dd></div>
+        <div><dt>Symbols</dt><dd>Every color has its own, the same on the stone and on its opening</dd></div>
+        <div><dt>Offline</dt><dd>The whole game plays without a connection</dd></div>
+        <div><dt>Languages</dt><dd>English, German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese, Russian, Thai, Turkish, Vietnamese</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="doors" aria-labelledby="t-doors">
+    <h2 id="t-doors" class="in">The other five worlds</h2>
+    <ul>
+      <li class="d-wood"><a href="../tensile/"><span class="rope-block" aria-hidden="true"><i></i><img src="../img/tensile/nail-1.webp" alt="" loading="lazy"><img src="../img/tensile/nail-3.webp" alt="" loading="lazy"></span><b>Tensile</b><span>Sums you can pull tight</span></a></li>
+      <li class="d-sea"><a href="../tidefill/"><img src="../img/tidefill/sea-scallop.webp" alt="" width="288" height="288" loading="lazy"><b>Tidefill</b><span>Lift one shell</span></a></li>
+      <li class="d-space"><a href="../snugdock/"><img src="../img/snugdock/ship-green-shut.webp" alt="" width="270" height="549" loading="lazy"><b>Snugdock</b><span>Find the shuttle it fits</span></a></li>
+      <li class="d-glass"><a href="../lumiset/"><img src="../img/lumiset/card-lantern.webp" alt="" width="192" height="192" loading="lazy"><b>Lumiset</b><span>Coming soon</span></a></li>
+      <li class="d-paper"><a href="../postlet/"><img src="../img/postlet/postcard-galata.webp" alt="" width="900" height="600" loading="lazy"><b>Postlet</b><span>Match the words</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="desk small">
+  <p>Questions about Rakestone reach the person who makes it: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="../">All games</a></li>
+  </ul>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
+<script src="../site.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

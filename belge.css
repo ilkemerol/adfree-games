@@ -107,6 +107,7 @@
   .rakestone .thing img{width:72px;left:38px;top:3px}.rakestone .thing img+img{width:36px;left:114px}
   .lang a:not([lang]){display:none} /* the studio is one tap away in the bar right above */
 }
+@media(max-width:429px){.rakestone .thing img:first-child{display:none}} /* no room beside the link */
 @media(min-width:600px){
   .doc{--in:min(760px,100% - 48px)}
   .page{padding-bottom:56px}
