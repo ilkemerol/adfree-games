@@ -50,6 +50,9 @@ a{color:inherit}
 .get{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:8px 22px 10px 16px;border-radius:16px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.2;color:#2a1a00;
   background:linear-gradient(#ffcf4a,var(--gold) 55%,#f7ab00);box-shadow:inset 0 2px 0 #ffe59a,0 5px 0 var(--gold-edge),0 12px 20px rgba(20,12,0,.28);transition:transform .15s,box-shadow .15s}
 @media(max-width:519px){.get{font-size:clamp(15px,4.3vw,17px);gap:8px;padding-inline:12px 16px;white-space:nowrap}}
+/* the star of the gold tile: one drawing, img/star.svg */
+.star{background:url(img/star.svg) 50%/contain no-repeat}
+.get .star{width:26px;height:26px;margin:-1px;flex:none}
 .get svg{width:24px;height:24px;flex:none;fill:#fff8e2;stroke:#a86400;stroke-width:1;paint-order:stroke}
 .get:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 #ffe59a,0 7px 0 var(--gold-edge),0 16px 24px rgba(20,12,0,.28)}
 .get:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffe59a,0 1px 0 var(--gold-edge),0 4px 8px rgba(20,12,0,.3)}
@@ -85,7 +88,7 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .rope-block img+img{left:55%;top:8%}
 .rope-block i{position:absolute;left:22%;top:37%;width:55%;height:calc(var(--u)*.13);background:url(img/tensile/rope.webp) 0/auto 100%;transform:rotate(-21deg);filter:drop-shadow(0 .1em .1em rgba(23,34,63,.35))}
 .block.gold{background:linear-gradient(155deg,#ffd45c,var(--gold) 45%,#f5a800);box-shadow:inset 0 0 0 calc(var(--u)*.018) rgba(255,232,160,.9),inset calc(var(--u)*-.03) calc(var(--u)*-.05) calc(var(--u)*.07) rgba(176,104,0,.5),calc(var(--u)*.022) calc(var(--u)*.036) 0 var(--gold-edge),calc(var(--u)*.05) calc(var(--u)*.09) calc(var(--u)*.12) rgba(88,52,0,.3);animation:last-move 1.5s .5s both}
-.gold svg{position:absolute;inset:17%;fill:#fff8e2;stroke:#cf8600;stroke-width:.7}
+.gold .star{position:absolute;inset:16%}
 @keyframes last-move{
   0%{transform:translate(9%,-66%) rotate(9deg);animation-timing-function:cubic-bezier(.4,0,.7,.2)}
   30%{transform:translate(9%,-74%) rotate(11deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}
@@ -356,6 +359,13 @@ dt{font-weight:900}dd{margin:0}
   .dock::before{left:0;background-position:100% 0;box-shadow:inset -5px 0 0 #7f92cc,inset -11px 0 0 #b85f36,inset -14px 0 0 #1b2147,14px 0 26px rgba(4,6,22,.6)}
   .dock::after{right:0;box-shadow:inset 5px 0 0 #7f92cc,inset 11px 0 0 #b85f36,inset 14px 0 0 #1b2147,-14px 0 26px rgba(4,6,22,.6)}
 }
+/* 404: the gold tile lies on the bench */
+.lost main,.lost .bench{min-height:0}
+.lost .fallen{position:relative;--u:min(27.5vw,122px);padding:52px 0 0;min-height:max(300px,calc(100vh - 690px))}
+.lost .fallen .block{z-index:1;margin:0 auto 0 max(var(--gut),calc(50% - 40px));animation:none;rotate:17deg}
+.lost .fallen .block:hover{transform:translateY(-6px) rotate(-6deg)}
+@media(min-width:900px){.lost .fallen{--u:clamp(140px,12.6vw,186px);padding-top:70px;min-height:max(330px,calc(100vh - 640px))}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

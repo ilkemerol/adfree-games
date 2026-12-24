@@ -235,7 +235,7 @@ $$('button.table').forEach(table => {
 });
 
 /* ---------- Postlet ---------- */
-$$('.words').forEach(box => {
+function matching(box) {
   const btns = $$('button', box), card = $('.card', box); let hands = 0, seen = false, tick = 0;
   btns.forEach(b => b.ariaPressed = 'false');
   const left = () => btns.filter(b => !b.classList.contains('done'));
@@ -251,7 +251,9 @@ $$('.words').forEach(box => {
     const a = l[0], b = l.find(n => n !== a && n.dataset.w === a.dataset.w);
     a.ariaPressed = 'true'; setTimeout(() => { a.ariaPressed = 'false'; if (!a.classList.contains('done')) join(a, b); }, 600);
   }, 800);
-});
+}
+window.play.matching = matching;
+$$('.words').forEach(matching);
 
 /* ---------- the bar knows which world you are in ---------- */
 const links = $$('.home .bar nav a');

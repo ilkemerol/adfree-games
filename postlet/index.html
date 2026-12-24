@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postlet: Vocabulary Practice, by AdFree Games</title>
+<meta name="description" content="A quiet notebook for learning English, Turkish or Romanian word by word. No ads, no subscription, works in airplane mode.">
+<meta name="theme-color" content="#a94a31">
+<link rel="canonical" href="https://ilkemerol.github.io/adfree-games/postlet/">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdFree Games">
+<meta property="og:title" content="Postlet: Vocabulary Practice">
+<meta property="og:description" content="A quiet notebook for learning English, Turkish or Romanian word by word. No ads, no subscription, works in airplane mode.">
+<meta property="og:url" content="https://ilkemerol.github.io/adfree-games/postlet/">
+<meta property="og:image" content="https://ilkemerol.github.io/adfree-games/img/og/postlet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Postlet: an open notebook with taped postcards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body class="game">
+<a class="skip" href="#play">Skip to the words</a>
+
+<header class="bar" id="top">
+  <a class="brand" href="../" aria-label="AdFree Games, home"><img src="../img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="../tensile/" aria-label="Tensile"><img src="../img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="../tidefill/" aria-label="Tidefill"><img src="../img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="../snugdock/" aria-label="Snugdock"><img src="../img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="../lumiset/" aria-label="Lumiset"><img src="../img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="./" aria-label="Postlet" aria-current="page"><img src="../img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
+
+<main>
+  <section class="leaf cover" aria-labelledby="name">
+    <div class="page">
+      <div>
+        <h1 id="name">Postlet</h1>
+        <p class="hand">A quiet notebook for a new language, one word at a time.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6844203761" target="_blank" rel="noopener"><i class="star"></i>Get Postlet on the App Store<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="facts">No ads. No subscription. Works in airplane mode.</p>
+        <ul class="toc">
+          <li><a href="#play"><b>Words</b><i></i><span>match them in pairs</span></a></li>
+          <li><a href="#grammar"><b>Grammar</b><i></i><span>find the missing card</span></a></li>
+          <li><a href="#reading"><b>Reading</b><i></i><span>short texts at your level</span></a></li>
+          <li><a href="#postcards"><b>Postcards</b><i></i><span>the page fills up</span></a></li>
+        </ul>
+      </div>
+      <div class="pile" aria-hidden="true">
+        <figure><i class="tape"></i><img src="../img/postlet/en-cornwall-harbour.webp" alt="" width="600" height="400"></figure>
+        <figure><i class="tape"></i><img src="../img/postlet/tr-kapadokya-balon.webp" alt="" width="600" height="400"></figure>
+        <figure><i class="tape"></i><img src="../img/postlet/ro-castelul-bran.webp" alt="" width="600" height="400"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="play" aria-labelledby="t-words">
+    <div class="page">
+      <div>
+        <h2 id="t-words">Words</h2>
+        <p class="hand">Touch a word, then its match.</p>
+        <p>A word you miss on the first try goes on your Hard words list and comes back a few chapters later. Finish the three here and a postcard turns up, with all three words in the picture.</p>
+        <div class="pick" role="group" aria-label="Language to learn"></div>
+      </div>
+      <div class="desktop"></div>
+    </div>
+  </section>
+
+  <section class="leaf" aria-label="Grammar and reading">
+    <div class="page spread">
+      <div id="grammar">
+        <h2>Grammar</h2>
+        <p class="hand">One card is missing.</p>
+        <p class="cloze" lang="ro">Trenul are o întârziere de o oră, <span class="gap">&nbsp;</span> vom ajunge acasă după miezul nopții.</p>
+        <p class="means">The train is an hour late, … we’ll get home after midnight.</p>
+        <div class="options" lang="ro" role="group" aria-label="Cards for the gap">
+          <button type="button" data-note="deși means although. That turns the sentence around.">deși</button>
+          <button type="button" data-right data-note="deci introduces a result: so. Arriving after midnight is the consequence of the train’s delay.">deci</button>
+          <button type="button" data-note="ca să means in order to. Nobody is late on purpose.">ca să</button>
+          <button type="button" data-note="dacă means if. The train is already late.">dacă</button>
+        </div>
+        <p class="note" role="status" aria-live="polite">Pick a card. Each question in the app comes with a short note like the one that will appear here.</p>
+      </div>
+      <div id="reading">
+        <h2>Reading</h2>
+        <p class="hand">Touch the marked word.</p>
+        <p class="text" lang="ro">Ani de zile am considerat fluturii de noapte niște rude plictisitoare și <button type="button" class="word" aria-expanded="false" aria-controls="gloss">prăfuite</button> ale fluturilor de zi.</p>
+        <p class="gloss" id="gloss" hidden><b lang="ro">prăfuite</b> dusty <i>prăfuit, plural</i></p>
+        <p>Short texts sorted by level, with questions underneath: true or false, and sentences you build from word cards. With the Full Pack, tap any word to see its meaning and form.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf" id="postcards" aria-labelledby="t-cards">
+    <div class="page one">
+      <h2 id="t-cards">Postcards</h2>
+      <p class="hand">Every five chapters of words, one more is taped in.</p>
+      <ul class="album"></ul>
+    </div>
+  </section>
+
+  <section class="shots" aria-labelledby="look">
+    <h2 class="in" id="look">Pages from the app</h2>
+    <ul class="posters" tabindex="0" aria-labelledby="look">
+      <li><img src="../img/postlet/screen-1.webp" alt="Screenshot: the contents page with Words, Grammar and Reading. Caption: Words, grammar and reading in one notebook." width="800" height="1739" loading="lazy"></li>
+      <li><img src="../img/postlet/screen-2.webp" alt="Screenshot: Romanian and English slips, some already crossed out. Caption: Learn new words by matching them." width="800" height="1739" loading="lazy"></li>
+      <li><img src="../img/postlet/screen-3.webp" alt="Screenshot: a sentence with a missing card and a short note. Caption: Grammar through sentences, with short notes." width="800" height="1739" loading="lazy"></li>
+      <li><img src="../img/postlet/screen-4.webp" alt="Screenshot: a Romanian text with the meaning of one word shown. Caption: Read texts at your level, build sentences." width="800" height="1739" loading="lazy"></li>
+      <li><img src="../img/postlet/screen-6.webp" alt="Screenshot: a list of learned words with their meanings. Caption: Every word you learn, kept in your notebook." width="800" height="1739" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <section class="leaf last" aria-labelledby="t-take">
+    <div class="page">
+      <div class="say">
+        <img class="appicon" src="../img/postlet/icon.webp" alt="" width="512" height="512" loading="lazy">
+        <h2 id="t-take">Start on page one</h2>
+        <p class="hand">or on the level you already know.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6844203761" target="_blank" rel="noopener"><i class="star"></i>Get Postlet on the App Store<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="acts"><a class="more" href="support.html">Postlet support</a> <a class="more" href="privacy.html">Privacy policy</a></p>
+      </div>
+      <dl>
+        <!-- languages: change here and in page.js when a new one goes live -->
+        <div><dt>Languages</dt><dd>English, Turkish and Romanian, each from either of the other two</dd></div>
+        <div><dt>Levels</dt><dd>Six, from A1 to C2, with a short test that suggests one</dd></div>
+        <div><dt>In each language</dt><dd>More than 10,000 words, 3,000 grammar questions and 300 reading texts</dd></div>
+        <div><dt>Free</dt><dd>The beginning of every level is open in every language</dd></div>
+        <div><dt>Full Pack</dt><dd>A one-time purchase opens the rest of every level, in all languages, including those added later</dd></div>
+        <div><dt>Ads</dt><dd>None, and no subscription</dd></div>
+        <div><dt>Works on</dt><dd>iPhone and iPad, offline from the first launch</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="doors" aria-labelledby="t-doors">
+    <h2 id="t-doors" class="in">The other four worlds</h2>
+    <ul>
+      <li class="d-wood"><a href="../tensile/"><span class="rope-block" aria-hidden="true"><i></i><img src="../img/tensile/nail-1.webp" alt="" loading="lazy"><img src="../img/tensile/nail-3.webp" alt="" loading="lazy"></span><b>Tensile</b><span>Sums you can pull tight</span></a></li>
+      <li class="d-sea"><a href="../tidefill/"><img src="../img/tidefill/sea-scallop.webp" alt="" width="288" height="288" loading="lazy"><b>Tidefill</b><span>Lift one shell</span></a></li>
+      <li class="d-space"><a href="../snugdock/"><img src="../img/snugdock/ship-green-shut.webp" alt="" width="270" height="549" loading="lazy"><b>Snugdock</b><span>Find the shuttle it fits</span></a></li>
+      <li class="d-glass"><a href="../lumiset/"><img src="../img/lumiset/card-lantern.webp" alt="" width="192" height="192" loading="lazy"><b>Lumiset</b><span>Coming soon</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="desk small">
+  <p>Questions about Postlet reach the person who makes it: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="../">All games</a></li>
+  </ul>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
+<script src="../site.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
