@@ -255,11 +255,9 @@ function matching(box) {
 window.play.matching = matching;
 $$('.words').forEach(matching);
 
-// Pictures that live in the style sheet cannot load lazily, so the ones far down the page wait for the first scroll.
-if ($('.home') && !scrollY && !location.hash) {
-  document.body.classList.add('early');
-  addEventListener('scroll', () => document.body.classList.remove('early'), { once: true, passive: true });
-}
+// Pictures that live in the style sheet cannot load lazily. The ones far down the home page (body.early) wait for the first scroll.
+const awake = () => document.body.classList.remove('early');
+if (scrollY || location.hash || innerHeight > 1300) awake(); else addEventListener('scroll', awake, { once: true, passive: true });
 
 /* ---------- the bar knows which world you are in ---------- */
 const links = $$('.home .bar nav a');
