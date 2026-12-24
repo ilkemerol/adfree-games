@@ -1,86 +1,171 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>AdFree Games</title>
-  <meta name="description" content="AdFree Games makes puzzle games with no ads and no tracking.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdFree Games: puzzle games without a single ad</title>
+<meta name="description" content="Tensile, Tidefill, Snugdock and Lumiset: puzzle games that play offline and never show an ad. And Postlet, a quiet language notebook.">
+<meta name="theme-color" content="#eaf1fb">
+<link rel="icon" href="img/sign.webp" type="image/webp">
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <header>
-    <h1>AdFree Games</h1>
-    <p class="muted">Puzzle games with no ads and no tracking. Made by an independent developer, Ilkem Erol.</p>
-  </header>
+<body class="home">
+<a class="skip" href="#games">Skip to the games</a>
 
-  <main>
-    <h2>Games</h2>
+<header class="bar" id="top">
+  <a class="brand" href="#top" aria-label="AdFree Games, top of the page"><img src="img/sign.webp" alt="" width="40" height="40"><span>AdFree Games</span></a>
+  <nav aria-label="Games">
+    <a href="#tensile" aria-label="Tensile"><img src="img/icon-tensile.webp" alt="" width="34" height="34"></a>
+    <a href="#tidefill" aria-label="Tidefill"><img src="img/icon-tidefill.webp" alt="" width="34" height="34"></a>
+    <a href="#snugdock" aria-label="Snugdock"><img src="img/icon-snugdock.webp" alt="" width="34" height="34"></a>
+    <a href="#lumiset" aria-label="Lumiset"><img src="img/icon-lumiset.webp" alt="" width="34" height="34"></a>
+    <a href="#postlet" aria-label="Postlet"><img src="img/icon-postlet.webp" alt="" width="34" height="34"></a>
+  </nav>
+</header>
 
-    <section class="card" aria-labelledby="tensile">
-      <h2 id="tensile">Tensile: Rope Math Puzzle</h2>
-      <p>A rope-art number puzzle. Join nails in pairs that hit the level's target with permanent ropes. Ropes cannot cross, so every move narrows the paths that are left. No ads, and it works offline.</p>
-      <ul class="links">
-        <li><a href="https://apps.apple.com/app/id6829416075">Download on the App Store</a></li>
-        <li><a href="tensile/support.html">Support</a></li>
-        <li><a href="tensile/privacy.html">Privacy Policy</a></li>
-        <li><a href="tensile/privacy-tr.html" hreflang="tr" lang="tr">Gizlilik Politikası</a></li>
+<main>
+  <section class="wall" aria-labelledby="hello">
+    <span class="sun" aria-hidden="true"></span>
+    <div class="wall-in">
+      <div class="hello">
+        <h1 id="hello">Five small worlds. Not a single ad.</h1>
+        <p>AdFree Games is the studio of one developer, Ilkem Erol: four puzzle games and a language notebook. They play offline, and where most games put ads, these have one optional purchase.</p>
+      </div>
+      <ul class="stack" aria-label="The games">
+        <li class="b11"><a class="block" href="#tidefill"><img src="img/tidefill/sea-star.webp" alt="" width="288" height="288"><span>Tidefill</span></a></li>
+        <li class="b12" aria-hidden="true"><span class="block gold"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg></span></li>
+        <li class="b21"><a class="block rope-block" href="#tensile"><i></i><img src="img/tensile/nail-1.webp" alt="" width="140" height="140"><img src="img/tensile/nail-3.webp" alt="" width="140" height="140"><span>Tensile</span></a></li>
+        <li class="b22"><a class="block" href="#lumiset"><img src="img/lumiset/card-arcticfox.webp" alt="" width="192" height="192"><span>Lumiset</span></a></li>
+        <li class="b23"><a class="block tall" href="#snugdock"><img src="img/snugdock/ship-purple-shut.webp" alt="" width="270" height="549"><span>Snugdock</span></a></li>
+        <li class="b31" aria-hidden="true"><span class="block"></span></li>
+        <li class="b32"><a class="block mail" href="#postlet"><img src="img/postlet/postcard-galata.webp" alt="" width="900" height="600"><span>Postlet</span></a></li>
+        <li class="b33" aria-hidden="true"><span class="block"></span></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="card" aria-labelledby="tidefill">
-      <h2 id="tidefill">Tidefill: Ocean Triple Match</h2>
-      <p>A tide-pool triple-match puzzle. Drag sea items between wells and line up three of a kind to clear them. While the queue runs, every move brings in the next item and fills one empty slot, so plan where each one lands. When the queue runs out, clear what is left within the moves shown. No ads, and it works offline.</p>
-      <ul class="links">
-        <li><a href="https://apps.apple.com/app/id6832572383">Download on the App Store</a></li>
-        <li><a href="tidefill/support.html">Support</a></li>
-        <li><a href="tidefill/privacy.html">Privacy Policy</a></li>
-        <li><a href="tidefill/privacy-tr.html" hreflang="tr" lang="tr">Gizlilik Politikası</a></li>
-      </ul>
-    </section>
+  <div id="games">
 
-    <section class="card" aria-labelledby="snugdock">
-      <h2 id="snugdock">Snugdock: Crystal Fit Puzzle</h2>
-      <p>A crystal fit puzzle. Crystal clusters arrive in the hangar and each one must fit into a single shuttle, so call the shuttles in the right order. Plan ahead, because every shuttle you call decides where the next clusters can go. No ads, and it works offline.</p>
-      <ul class="links">
-        <li><a href="https://apps.apple.com/app/id6838604887">Download on the App Store</a></li>
-        <li><a href="snugdock/support.html">Support</a></li>
-        <li><a href="snugdock/privacy.html">Privacy Policy</a></li>
-        <li><a href="snugdock/privacy-tr.html" hreflang="tr" lang="tr">Gizlilik Politikası</a></li>
-      </ul>
-    </section>
+  <section class="world bench" id="tensile" aria-labelledby="t-tensile">
+    <div class="in">
+      <div class="say">
+        <h2 id="t-tensile"><img src="img/tensile/logo.webp" alt="Tensile" width="1100" height="409"></h2>
+        <p class="line">Sums you can pull tight.</p>
+        <p>Pick a nail, find its partner, hit the number. Ropes stay where you put them and never cross, so the easy pair you take first can cost you the last one. Finish the board and your ropes leave a string-art pattern behind.</p>
+        <p class="facts">No ads. 500 levels. Fully offline.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6829416075"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Tensile on the App Store</a></p>
+      </div>
+      <div class="board" role="group" aria-label="A small Tensile board. Join two nails that make the number.">
+        <p class="plate"><span></span></p>
+        <div class="ropes" aria-hidden="true"></div>
+      </div>
+    </div>
+    <img class="tool hammer" src="img/tensile/hammer.webp" alt="" width="240" height="240" loading="lazy">
+    <img class="tool wrench" src="img/tensile/wrench.webp" alt="" width="240" height="240" loading="lazy">
+  </section>
 
-    <section class="card" aria-labelledby="lumiset">
-      <h2 id="lumiset">Lumiset</h2>
-      <p>A card puzzle on a glass table. Open crystal slots with category cards, stack objects that belong together and fill each category until its card breaks into light. There is no move limit, only a calm time bar, and the deck often passes just once. No ads, and it works offline.</p>
-      <ul class="links">
-        <li>Coming soon to the App Store / Yakında App Store'da</li>
-        <li><a href="lumiset/support.html">Support</a></li>
-        <li><a href="lumiset/privacy.html">Privacy Policy</a></li>
-        <li><a href="lumiset/privacy-tr.html" hreflang="tr" lang="tr">Gizlilik Politikası</a></li>
-      </ul>
-    </section>
+  <section class="world tide" id="tidefill" aria-labelledby="t-tidefill">
+    <div class="lap" aria-hidden="true"><i></i><i></i></div>
+    <div class="lap foot" aria-hidden="true"><i></i></div>
+    <img class="rope-off" src="img/tensile/rope-off.webp" alt="" width="620" height="1000" loading="lazy">
+    <div class="in">
+      <button class="pool" type="button" data-sets="scallop,star coral,pearl glass,urchin" aria-label="Two rows of stone wells. Lift the middle shell and both rows clear."></button>
+      <div class="say slab">
+        <h2 id="t-tidefill"><img src="img/tidefill/logo.webp" alt="Tidefill" width="888" height="300" loading="lazy"></h2>
+        <p class="line">Lift one shell and the tide sets down the next.</p>
+        <p>Three alike in a row and the water washes them away. But every well you empty fills again, so the question never changes: which one do you lift first?</p>
+        <p class="facts">No ads. No timer. 500 levels, fully offline.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6832572383"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Tidefill on the App Store</a>
+        <a class="more" href="tidefill/">Visit the rock pool</a></p>
+        <img class="guest" src="img/tidefill/sea-urchin.webp" alt="" width="288" height="288" loading="lazy">
+      </div>
+    </div>
+  </section>
 
-    <h2>Apps</h2>
+  <section class="world dock" id="snugdock" aria-labelledby="t-snugdock">
+    <div class="hangar">
+      <span class="space" aria-hidden="true"><span class="planet"><i></i></span></span>
+      <img class="hull" src="img/snugdock/hangar.webp" alt="" width="1443" height="2436" loading="lazy">
+      <button class="bay" type="button" aria-label="Three shuttles stand in the hangar. Send the waiting crystal cluster into the middle one and it launches."></button>
+      <span class="hatch" aria-hidden="true"><img src="img/snugdock/door-top.webp" alt="" width="1179" height="1314" loading="lazy"><img src="img/snugdock/door-bottom.webp" alt="" width="1179" height="1314" loading="lazy"></span>
+    </div>
+    <div class="in floor">
+      <div class="say">
+        <h2 id="t-snugdock"><img src="img/snugdock/logo.webp" alt="Snugdock" width="888" height="200" loading="lazy"></h2>
+        <p class="line">A cluster never splits. Find the shuttle it fits.</p>
+      </div>
+      <div class="say">
+        <p>Crystals wait in the cargo line, and each cluster has to go whole into a single shuttle. Fill one in a single flow and it launches past the window, while the planet outside turns a little further.</p>
+        <p class="facts">No ads. No timers. Plays offline.</p>
+        <p class="acts"><a class="get" href="https://apps.apple.com/app/id6838604887"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Snugdock on the App Store</a></p>
+      </div>
+    </div>
+  </section>
 
-    <section class="card" aria-labelledby="postlet">
-      <h2 id="postlet">Postlet: Vocabulary Practice</h2>
-      <p>A quiet notebook for learning English, Turkish or Romanian, each from either of the other two. Match words on paper cards, fill grammar gaps and read short texts from A1 to C2; every five chapters a postcard is taped into your notebook. No ads, and it works offline.</p>
-      <ul class="links">
-        <li><a href="https://apps.apple.com/app/id6844203761">Download on the App Store</a></li>
-        <li><a href="postlet/support.html">Support</a></li>
-        <li><a href="postlet/privacy.html">Privacy Policy</a></li>
-        <li><a href="postlet/privacy-tr.html" hreflang="tr" lang="tr">Gizlilik Politikası</a></li>
-        <li><a href="postlet/privacy-ro.html" hreflang="ro" lang="ro">Politica de confidențialitate</a></li>
-      </ul>
-    </section>
+  <div class="glass-top">
+  <span class="edge" aria-hidden="true"></span>
+  <section class="world glass" id="lumiset" aria-labelledby="t-lumiset">
+    <div class="in">
+      <button class="table" type="button" aria-label="Three glass cards: candle, lantern, firefly. Bring them to their category and it breaks into light."></button>
+      <div class="say">
+        <h2 id="t-lumiset"><img src="img/lumiset/logo.webp" alt="Lumiset" width="1200" height="333" loading="lazy"></h2>
+        <p class="line">Candle, lantern, firefly. You already know the set.</p>
+        <p>Every card shows an object and never says where it belongs. Bring the right ones together, and the finished set cracks and breaks into light.</p>
+        <p class="facts">No ads. No move limit. Plays offline.</p>
+        <p class="soon">Coming soon to the App Store</p>
+      </div>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
-  </main>
+  <section class="world paper" id="postlet" aria-labelledby="t-postlet">
+    <div class="sheet">
+      <div class="in">
+        <div class="say">
+          <h2 id="t-postlet">Postlet</h2>
+          <p class="line">Match the words, and a postcard turns up.</p>
+          <p>Not a game, this one: a quiet notebook for learning English, Turkish or Romanian, each from either of the other two. Words, grammar and short reading texts, from A1 to C2. Every five chapters of words, a postcard is taped onto the page.</p>
+          <p class="facts">No ads. No subscription. On iPhone and iPad, offline.</p>
+          <p class="acts"><a class="get" href="https://apps.apple.com/app/id6844203761"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.3 6.4 4.1 9.2 10.5 10.5-6.4 1.3-9.2 4.1-10.5 10.5C10.7 16.1 7.9 13.3 1.5 12 7.9 10.7 10.7 7.9 12 1.5Z"/></svg>Get Postlet on the App Store</a></p>
+        </div>
+        <div class="words" role="group" aria-label="Match three Turkish words with their English translation.">
+          <div class="col" lang="tr"><button type="button" data-w="1">martı</button><button type="button" data-w="2">kule</button><button type="button" data-w="3">deniz</button></div>
+          <div class="col"><button type="button" data-w="3">sea</button><button type="button" data-w="1">seagull</button><button type="button" data-w="2">tower</button></div>
+          <figure class="card"><i></i><img src="img/postlet/postcard-galata.webp" alt="Postcard from Istanbul: a stone tower above red roofs, the sea behind it, seagulls in the air." width="900" height="600" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
 
-  <footer>
-    <p>&copy; 2026 Ilkem Erol · AdFree Games</p>
-  </footer>
+  </div>
+</main>
+
+<footer class="desk">
+  <section class="postcard" aria-labelledby="write">
+    <div class="note">
+      <h2 id="write">Write to me</h2>
+      <p>Stuck on a level, found a bug, or a word that is wrong? Every message comes to the person who makes the games.</p>
+      <p class="sign">Ilkem</p>
+    </div>
+    <div class="to">
+      <span class="stamp"><img src="img/sign.webp" alt="" width="176" height="176" loading="lazy"></span>
+      <p>Ilkem Erol</p>
+      <p>AdFree Games</p>
+      <p><a href="mailto:ilkem.erol@hotmail.com">ilkem.erol@hotmail.com</a></p>
+    </div>
+  </section>
+  <section class="papers" aria-labelledby="help">
+    <h2 id="help">Support and privacy</h2>
+    <ul>
+      <li><b>Tensile</b> <a href="tensile/support.html" aria-label="Tensile support">Support</a> <a href="tensile/privacy.html" aria-label="Tensile privacy policy">Privacy</a></li>
+      <li><b>Tidefill</b> <a href="tidefill/support.html" aria-label="Tidefill support">Support</a> <a href="tidefill/privacy.html" aria-label="Tidefill privacy policy">Privacy</a></li>
+      <li><b>Snugdock</b> <a href="snugdock/support.html" aria-label="Snugdock support">Support</a> <a href="snugdock/privacy.html" aria-label="Snugdock privacy policy">Privacy</a></li>
+      <li><b>Lumiset</b> <a href="lumiset/support.html" aria-label="Lumiset support">Support</a> <a href="lumiset/privacy.html" aria-label="Lumiset privacy policy">Privacy</a></li>
+      <li><b>Postlet</b> <a href="postlet/support.html" aria-label="Postlet support">Support</a> <a href="postlet/privacy.html" aria-label="Postlet privacy policy">Privacy</a></li>
+    </ul>
+  </section>
+  <p class="end">© 2026 Ilkem Erol, AdFree Games</p>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

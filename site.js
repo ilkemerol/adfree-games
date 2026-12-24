@@ -1,0 +1,241 @@
+(() => {
+const base = document.currentScript.src.replace(/site\.js.*$/, '');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const add = (parent, html) => { parent.insertAdjacentHTML('beforeend', html); return parent.lastElementChild; };
+const go = (el, frames, ms, o = {}) => el.animate(frames, { duration: ms, fill: 'both', easing: 'cubic-bezier(.3,.7,.3,1)', ...o }).finished;
+const at = (dx, dy, more = '') => ({ transform: `translate3d(${dx}px,${dy}px,0) ${more}` });
+
+// Runs script(rest) in a loop while the element is on screen; a tap ends the current rest at once.
+function stage(el, script) {
+  if (still) { el.disabled = true; return; }
+  let seen = false, wake, tap;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && wake) { wake(); wake = null; } }, { threshold: .4 }).observe(el);
+  const visible = () => seen ? 0 : new Promise(r => wake = r);
+  const rest = async ms => { await new Promise(r => { const t = setTimeout(r, ms); tap = () => { clearTimeout(t); r(); }; }); tap = null; await visible(); };
+  el.addEventListener('click', () => tap && tap());
+  (async () => { await visible(); for (;;) await script(rest); })();
+}
+
+// Two taps make a pair: shared by the nails and the notebook words.
+function pairs(items, match, join) {
+  let first = null;
+  items.forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('done')) return;
+    if (first === b) { b.ariaPressed = 'false'; first = null; return; }
+    if (!first) { first = b; b.ariaPressed = 'true'; return; }
+    const a = first; first = null; a.ariaPressed = 'false';
+    if (match(a, b)) join(a, b);
+    else if (!still) [a, b].forEach(n => n.animate([0, -6, 6, -4, 4, 0].map(x => ({ translate: `${x}px 0` })), 320));
+  }));
+}
+
+/* ---------- Tensile ---------- */
+$$('.board').forEach(board => {
+  const spots = [[12, 34], [44, 26], [78, 30], [90, 60], [10, 64], [54, 50], [24, 93], [71, 83]];
+  const rounds = [
+    { say: 'Adds to', goal: 19, n: [18, 1, 9, 10, 15, 4, 6, 13], ok: (a, b) => a + b === 19 },
+    { say: 'Multiplies to', goal: 24, n: [2, 12, 3, 8, 24, 1, 4, 6], ok: (a, b) => a * b === 24 },
+  ];
+  const ropes = $('.ropes', board), plate = $('.plate span', board);
+  let round, joined = [], hands = 0;
+  const nails = spots.map(([x, y], i) => add(board, `<button type="button" class="nail" aria-pressed="false" style="--x:${x};--y:${y};--img:url(${`${base}img/tensile/nail-${i % 5}.webp`})"><i></i><b></b></button>`));
+  const val = b => +b.dataset.v;
+  function rope(a, b, grow) {
+    const n = a.offsetWidth, ax = a.offsetLeft + n / 2, ay = a.offsetTop + n * .44, dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
+    const el = add(ropes, `<div class="rope" style="left:${ax}px;top:${ay - n * .135}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><u></u><span><s></s></span></div>`);
+    if (grow && !still) {
+      go($('s', el), [{ transform: 'translateX(-100%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.5,0,.2,1)' });
+      go($('u', el), [{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], 460);
+      go(b, [{ scale: 1 }, { scale: 1, offset: .6 }, { scale: 1.14 }, { scale: 1 }], 620);
+    }
+  }
+  function join(a, b, grow = true) {
+    if (a.classList.contains('done') || b.classList.contains('done')) return;
+    joined.push([a, b]); rope(a, b, grow);
+    [a, b].forEach(n => { n.classList.add('done'); n.ariaPressed = 'false'; n.ariaLabel = `Nail ${val(n)}, joined`; });
+    if (joined.length === 4 && grow && !still) setTimeout(() => $$('.rope', ropes).forEach((r, i) => $('span', r).animate([0, 5, -4, 2, 0].map(y => ({ translate: `0 ${y}px` })), { duration: 420, delay: i * 110 })), 600);
+  }
+  function deal(i) {
+    round = rounds[i % 2]; joined = []; ropes.textContent = '';
+    plate.innerHTML = `${round.say} <b>${round.goal}</b>`;
+    nails.forEach((n, k) => { n.dataset.v = round.n[k]; $('b', n).textContent = round.n[k]; n.classList.remove('done'); n.ariaPressed = 'false'; n.ariaLabel = `Nail ${round.n[k]}`; });
+    join(nails[0], nails[1], false);
+  }
+  deal(0);
+  if (still) [2, 4, 6].forEach(i => join(nails[i], nails[i + 1], false));
+  pairs(nails, (a, b) => round.ok(val(a), val(b)), join);
+  board.addEventListener('click', () => { hands = Date.now(); });
+  new ResizeObserver(() => { ropes.textContent = ''; joined.forEach(([a, b]) => rope(a, b, false)); }).observe(board);
+  // plays by itself; steps back for eight seconds whenever someone touches the board
+  let turn = 0;
+  if (!still) {
+    let seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(board);
+    let wait = 0;
+    setInterval(() => {
+      if (!seen || Date.now() - hands < 8000 || ++wait < (joined.length === 4 ? 6 : 2)) return;
+      wait = 0;
+      if (joined.length === 4) return deal(++turn);
+      const i = [4, 2, 6].find(k => !nails[k].classList.contains('done'));
+      join(nails[i], nails[i + 1]);
+    }, 900);
+  }
+});
+
+/* ---------- Tidefill ---------- */
+$$('.pool').forEach(pool => {
+  const X = [17.7, 47.7, 77.6], Y = [21 + 9, 48 + 9], u = () => pool.clientWidth / 100;
+  const sets = pool.dataset.sets.split(' ').map(s => s.split(','));
+  const src = n => `${base}img/tidefill/sea-${n}.webp`, img = (c, s, z = '') => `<img class="${c}" src="${s}" alt="" loading="lazy" style="z-index:${z}">`;
+  let html = img('next', `${base}img/tidefill/plinth.webp`, 0);
+  [1, 5].forEach((t, r) => {
+    html += img(`tray r${r}`, `${base}img/tidefill/tray-${t}-back.webp`, r * 5 + 1);
+    X.forEach(x => { html += `<span class="water" style="z-index:${r * 5 + 2};left:${x - 12}cqw;top:${Y[r] - 5.9}cqw"></span><span class="skin" style="z-index:${r * 5 + 4};left:${x - 12}cqw;top:${Y[r] + 1.3}cqw"></span><span class="ring" style="z-index:${r * 5 + 4};left:${x - 10}cqw;top:${Y[r] - 4.2}cqw"></span>`; });
+    html += img(`tray r${r}`, `${base}img/tidefill/tray-${t}-front.webp`, r * 5 + 5);
+  });
+  pool.innerHTML = html;
+  const item = (x, y, z) => { const el = add(pool, img('it', src(sets[0][0]))); el.style.cssText = `left:${x - 9.25}cqw;top:${y - 11.5}cqw;z-index:${z}`; return el; };
+  const A = [item(X[0], Y[0], 3), item(X[1], Y[0], 3)], B = [item(X[0], Y[1], 8), item(X[1], Y[1], 8), item(X[2], Y[1], 8)], N = item(83.5, 13, 1);
+  const rings = $$('.ring', pool), drops = Array.from({ length: 12 }, () => add(pool, '<span class="drop" style="z-index:20"></span>'));
+  const lay = ([main, other]) => { [A[0], A[1], B[1]].forEach(e => e.src = src(main)); [B[0], B[2], N].forEach(e => e.src = src(other)); };
+  lay(sets[0]);
+  const show = pool.dataset.show; // a still picture of one moment, for the steps
+  if (show) {
+    const put = (el, x, y, z) => { el.style.left = `${X[x] - 9.25}cqw`; el.style.top = `${Y[y] - 11.5}cqw`; el.style.zIndex = z; };
+    if (show === 'lift') { B[1].style.transform = 'translate(15cqw,-20cqw) rotate(-8deg) scale(1.24)'; B[1].style.filter = 'drop-shadow(0 3cqw 1.6cqw rgba(20,30,30,.45))'; B[1].style.zIndex = 12; }
+    if (show === 'tide') { put(B[1], 2, 0, 3); put(N, 1, 1, 8); }
+    if (show === 'clear') { [...A, ...B, N].forEach(e => e.remove()); rings.forEach(r => { r.style.opacity = .85; r.style.transform = 'scale(.8)'; }); drops.forEach((d, i) => { d.style.cssText += `left:${X[i % 3] - 6 + i * 5 % 11}cqw;top:${Y[i % 2] - 8 - i * 5 % 7}cqw;opacity:1;scale:${.6 + i % 4 * .22}`; }); }
+    return;
+  }
+  let k = 0;
+  stage(pool, async rest => {
+    await rest(1500);
+    const q = u();
+    // lift one, carry it to the open well
+    B[1].style.zIndex = 15; const dx = (X[2] - X[1]) * q, dy = (Y[0] - Y[1]) * q;
+    await go(B[1], [at(0, 0), at(0, -6 * q, 'scale(1.14) rotate(-6deg)')], 340);
+    await go(B[1], [at(0, -6 * q, 'scale(1.14) rotate(-6deg)'), at(dx * .6, dy - 9 * q, 'scale(1.16) rotate(8deg)'), at(dx, dy, 'scale(1)')], 620);
+    B[1].style.zIndex = 3;
+    // the tide answers with the next one
+    N.style.zIndex = 15; const nx = (X[1] - 83.5) * q, ny = (Y[1] - 13) * q;
+    await go(N, [at(0, 0), at(nx * .45, -5 * q, 'rotate(-14deg) scale(1.08)'), at(nx, ny, 'scale(1)')], 760);
+    N.style.zIndex = 8;
+    await rest(260);
+    // both rows are full: water takes them
+    drops.forEach((d, i) => { const r = i % 2, x = X[i % 3], s = (i * 37 % 11 - 5) / 5; d.style.left = `${x - 1.2}cqw`; d.style.top = `${Y[r]}cqw`; go(d, [{ ...at(0, 0, 'scale(.4)'), opacity: 0 }, { ...at(s * 7 * q, -(9 + i % 4 * 2.5) * q, 'scale(1.1)'), opacity: 1, offset: .45 }, { ...at(s * 11 * q, 2 * q, 'scale(.7)'), opacity: 0 }], 900, { delay: i * 26, easing: 'ease-out' }); });
+    rings.forEach((r, i) => go(r, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(.6)', opacity: 1 }, { transform: 'scale(1.05)', opacity: 0 }], 900, { delay: i % 3 * 90 }));
+    const all = [[A[0], 0, 0], [A[1], 0, 0], [B[0], 0, 0], [B[2], 0, 0], [B[1], dx, dy], [N, nx, ny]];
+    await Promise.all(all.map(([e, x, y], i) => go(e, [{ ...at(x, y, 'scale(1)'), opacity: 1 }, { ...at(x, y - 3 * q, 'scale(1.1)'), opacity: 1, offset: .3 }, { ...at(x, y + 3 * q, 'scale(.5)'), opacity: 0 }], 620, { delay: i % 3 * 90 })));
+    await rest(900);
+    k = (k + 1) % sets.length; lay(sets[k]); B[1].style.zIndex = 8; N.style.zIndex = 1;
+    await Promise.all(all.map(([e], i) => go(e, [{ ...at(0, -9 * q, 'scale(.8)'), opacity: 0 }, { ...at(0, 0, 'scale(1)'), opacity: 1 }], 480, { delay: i * 90 })));
+  });
+});
+
+/* ---------- Snugdock ---------- */
+$$('.bay').forEach(bay => {
+  const Y = [38, 51, 63.9, 76.9], kinds = ['blue', 'green'];
+  const gem = (c, y, x = 40.5) => `<img class="gem" src="${base}img/snugdock/crystal-${c}.webp" alt="" style="top:${y}%;left:${x}%" loading="lazy">`;
+  const ship = (x, n, full) => add(bay, `<span class="ship" style="--x:${x}"><span class="shade"></span><span class="flame"></span><img src="${base}img/snugdock/ship-${n}.webp" alt="" loading="lazy">${Y.map((y, i) => i >= 4 - full ? gem(n, y) : '').join('')}${x ? '' : `<img class="shut" src="${base}img/snugdock/ship-${n}-shut.webp" alt="" style="opacity:0" loading="lazy">`}</span>`);
+  const pod = (x, c, n) => add(bay, `<span class="pod" style="--x:${x}"><img src="${base}img/snugdock/pod-back.webp" alt="" loading="lazy">${Array.from({ length: n }, (_, i) => gem(c, 63, 39.5 + (i - (n - 1) / 2) * 25)).join('')}<img src="${base}img/snugdock/pod-front.webp" alt="" loading="lazy"></span>`);
+  ship(-82, 'red', 1); ship(82, 'purple', 3);
+  let k = 0, mid = ship(0, kinds[0], 2);
+  pod(-74, 'purple', 3); pod(74, 'red', 2); let box = pod(0, 'blue', 2);
+  stage(bay, async rest => {
+    await rest(1300);
+    const pt = $('.ship', bay).offsetWidth / 66, s = mid.getBoundingClientRect();
+    // the cluster drops whole into the two free compartments
+    await Promise.all($$('.gem', box).map((g, i) => {
+      const r = g.getBoundingClientRect(), size = s.width * .195 / r.width;
+      const tx = s.left + s.width / 2 - (r.left + r.width / 2), ty = s.top + s.height * Y[1 - i] / 100 - (r.top + r.height / 2);
+      return go(g, [at(0, 0), at(tx * .5, -5 * pt), at(tx, ty * .35), at(tx, ty, `scale(${size})`)], 780, { delay: i * 130, easing: 'cubic-bezier(.5,.1,.5,1)' });
+    }));
+    await go($('.shut', mid), [{ opacity: 0 }, { opacity: 1 }], 220);
+    $$('.gem', box).forEach(g => g.style.visibility = 'hidden');
+    const f = $('.flame', mid);
+    go($('.shade', mid), [{ opacity: 1 }, { opacity: 0 }], 700, { delay: 300 });
+    go(f, [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: 1, transform: 'scaleY(.7)' }, { opacity: 1, transform: 'scaleY(1.15)' }], 700);
+    await go(mid, [at(0, 0), at(-.8 * pt, 0), at(.8 * pt, 0), at(-.6 * pt, 0), at(0, -1 * pt)], 460, { easing: 'linear' });
+    await go(mid, [{ ...at(0, -1 * pt, 'scale(1)'), opacity: 1 }, { ...at(0, -44 * pt, 'scale(.8)'), opacity: 1, offset: .45 }, { ...at(34 * pt, -118 * pt, 'scale(.13) rotate(14deg)'), opacity: 1, offset: .94 }, { ...at(36 * pt, -122 * pt, 'scale(.1) rotate(14deg)'), opacity: 0 }], 1900, { easing: 'cubic-bezier(.5,0,.5,1)' });
+    mid.remove(); box.remove(); k = 1 - k;
+    mid = ship(0, kinds[k], 2); box = pod(0, kinds[k], 2);
+    go(box, [{ ...at(0, -80 * pt), opacity: 1 }, { ...at(0, 0), opacity: 1 }], 700);
+    await go(mid, [{ ...at(0, -52 * pt, 'scale(.3)'), opacity: 0 }, { ...at(0, -44 * pt, 'scale(.42)'), opacity: 1, offset: .16 }, { ...at(0, 0), opacity: 1 }], 1100);
+    await rest(1400);
+  });
+});
+// The hatch opens with the scroll. Without script or motion it simply stands open.
+$$('.hangar').forEach(h => {
+  if (still) return;
+  const hatch = $('.hatch', h); let on = false, queued = false;
+  const draw = () => { queued = false; const r = h.getBoundingClientRect(), v = innerHeight, p = Math.min(1, Math.max(0, (v * .62 - r.top) / (v * .62))); hatch.style.setProperty('--open', (p * p * (3 - 2 * p)).toFixed(4)); };
+  addEventListener('scroll', () => { if (on && !queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; draw(); }, { rootMargin: '20%' }).observe(h);
+});
+
+/* ---------- Lumiset ---------- */
+$$('.table').forEach(table => {
+  const cards = [['candle', 'candle', 3, 50, -7], ['oil lantern', 'lantern', 36.5, 56, 2], ['firefly', 'firefly', 70, 49, 8]];
+  const cat = add(table, `<span class="cat" style="z-index:3"><b>things that glow</b><span class="orb"><img src="${base}img/lumiset/glow-symbol.webp" alt="" loading="lazy"><svg viewBox="0 0 100 100"><path d="M58 6A45 45 0 0 1 93 64"/><path d="M85 78A45 45 0 0 1 15 78"/><path d="M7 64A45 45 0 0 1 42 6"/></svg></span></span>`);
+  const els = cards.map(([name, f, x, y, r], i) => add(table, `<span class="gc" style="--x:${x};--y:${y};--r:${r};z-index:${4 + i}"><b>${name}</b><img src="${base}img/lumiset/card-${f}.webp" alt="" loading="lazy"></span>`));
+  const arcs = $$('path', cat), flare = add(table, `<img class="flare" style="z-index:9" src="${base}img/lumiset/flare.webp" alt="" loading="lazy">`);
+  const bits = ['opal-1', 'opal-2', 'opal-3', 'glint', 'quartz-1', 'rose-1', 'opal-1', 'glint', 'opal-2', 'rose-1', 'quartz-1', 'opal-3'].map(b => add(table, `<img class="bit" style="z-index:8" src="${base}img/lumiset/light-${b}.webp" alt="" loading="lazy">`));
+  stage(table, async rest => {
+    await rest(1100);
+    const q = table.clientWidth / 100;
+    for (let i = 0; i < 3; i++) {
+      const [, , x, y, r] = cards[i], tx = (50 - 13.5 - x) * q, ty = (6 - y) * q;
+      await go(els[i], [at(0, 0), at(0, -5 * q, 'scale(1.06)'), at(tx * .9, ty + 14 * q, 'scale(1.02)')], 480);
+      els[i].style.zIndex = 2;
+      await go(els[i], [at(tx * .9, ty + 14 * q, 'scale(1.02)'), at(tx, ty, `rotate(${-r}deg) scale(.98)`)], 260);
+      go(arcs[i], [{ opacity: .28 }, { opacity: 1 }], 240);
+      await rest(i < 2 ? 260 : 420);
+    }
+    // the set is whole: it cracks and breaks into light
+    els.forEach(e => go(e, [{ opacity: 1 }, { opacity: 0 }], 120));
+    go(cat, [at(0, 0), { ...at(0, 0, 'scale(1.1)'), opacity: 1, offset: .75 }, { ...at(0, 0, 'scale(1.16)'), opacity: 0 }], 460);
+    go(flare, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .4 }, { transform: 'scale(1.7) rotate(8deg)', opacity: 0 }], 1150);
+    await Promise.all(bits.map((b, i) => { const a = i / 12 * 6.283 + .3, d = (26 + i % 3 * 10) * q; return go(b, [{ ...at(0, 0, 'scale(.3)'), opacity: 0 }, { ...at(Math.cos(a) * d * .6, Math.sin(a) * d * .6, `rotate(${i * 50}deg) scale(1.25)`), opacity: 1, offset: .22 }, { ...at(Math.cos(a) * d, Math.sin(a) * d + 6 * q, `rotate(${i * 75}deg) scale(1)`), opacity: 1, offset: .6 }, { ...at(Math.cos(a) * d * 1.1, Math.sin(a) * d + 26 * q, `rotate(${i * 100}deg) scale(.6)`), opacity: 0 }], 1700, { delay: 280, easing: 'cubic-bezier(.2,.7,.5,1)' }); }));
+    await rest(500);
+    arcs.forEach(a => go(a, [{ opacity: .28 }, { opacity: .28 }], 1));
+    go(cat, [{ ...at(0, -8 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 600);
+    els.forEach((e, i) => { e.style.zIndex = 4 + i; });
+    await Promise.all(els.map((e, i) => go(e, [{ ...at(0, 24 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 620, { delay: 200 + i * 120 })));
+    await rest(1600);
+  });
+});
+
+/* ---------- Postlet ---------- */
+$$('.words').forEach(box => {
+  const btns = $$('button', box), card = $('.card', box); let hands = 0, seen = false, tick = 0;
+  btns.forEach(b => b.ariaPressed = 'false');
+  const left = () => btns.filter(b => !b.classList.contains('done'));
+  const land = () => { card.style.visibility = ''; go(card, [{ opacity: 0, transform: 'translate3d(12%,-26%,0) rotate(13deg) scale(1.12)' }, { opacity: 1, offset: .5 }, { opacity: 1, transform: 'none' }], 700); };
+  const join = (a, b) => { [a, b].forEach(n => { n.classList.add('done'); n.ariaLabel = `${n.textContent}, matched`; }); if (!left().length && !still) setTimeout(land, 420); };
+  if (still) { btns.forEach(b => b.classList.add('done')); return; }
+  card.style.visibility = 'hidden';
+  pairs(btns, (a, b) => a.parentNode !== b.parentNode && a.dataset.w === b.dataset.w, join);
+  box.addEventListener('click', () => { hands = Date.now(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+  setInterval(() => {
+    const l = left(); if (!seen || !l.length || Date.now() - hands < 7000 || ++tick % 2) return;
+    const a = l[0], b = l.find(n => n !== a && n.dataset.w === a.dataset.w);
+    a.ariaPressed = 'true'; setTimeout(() => { a.ariaPressed = 'false'; if (!a.classList.contains('done')) join(a, b); }, 600);
+  }, 800);
+});
+
+/* ---------- Tidefill page: light over the pool ---------- */
+$$('.dial button').forEach(b => b.addEventListener('click', () => {
+  $('.hours').dataset.hour = b.dataset.to;
+  $$('.dial button').forEach(o => { o.ariaPressed = String(o === b); });
+}));
+
+/* ---------- the bar knows which world you are in ---------- */
+const links = $$('.home .bar nav a');
+if (links.length) {
+  const spy = new IntersectionObserver(es => es.forEach(e => { const l = links.find(a => a.hash === '#' + e.target.id); if (e.isIntersecting) { links.forEach(a => a.removeAttribute('aria-current')); l.setAttribute('aria-current', 'true'); } else l.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -50%' });
+  links.forEach(a => spy.observe($(a.hash)));
+  new IntersectionObserver(([e]) => $('.bar').classList.toggle('past', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe($('.stack'));
+}
+})();
