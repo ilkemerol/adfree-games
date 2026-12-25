@@ -23,7 +23,8 @@
 .thing{position:absolute;z-index:2;right:max(18px,50% - 350px);bottom:0;width:150px;height:104px;pointer-events:none}
 .thing>*{position:absolute;max-width:none;height:auto;filter:drop-shadow(0 6px 6px rgba(20,24,50,.35))}
 .tensile .strip{--stuff:linear-gradient(transparent 70%,rgba(94,48,10,.4)),url(img/tensile/bench.webp) 40% 0/1100px auto}
-.tensile .thing i{left:26px;top:42px;width:98px;height:19px;background:url(img/tensile/rope.webp) 0/auto 100%;rotate:-14deg}
+.tensile .thing::before{content:"";position:absolute;inset:0 0 -2px;--k:url(img/tensile/knot.webp);background:var(--k) 10px 68px/37px no-repeat,var(--k) 102px 38px/37px no-repeat}
+.tensile .thing i{left:26px;top:49px;width:98px;height:20px;background:url(img/tensile/rope.webp) 0/auto 100%;rotate:-18deg}
 .tensile .thing img{width:58px;left:0;top:38px}.tensile .thing img+img{left:92px;top:8px}
 .tidefill .strip{--stuff:#8fd3c8 url(img/tidefill/hour-morning.webp) 50% 22%/max(100%,560px) auto}
 .tidefill .thing img{width:92px;right:0;top:10px;rotate:12deg}.tidefill .thing img+img{width:66px;right:84px;top:40px;rotate:-14deg}

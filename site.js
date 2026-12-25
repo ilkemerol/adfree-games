@@ -34,18 +34,20 @@ function pairs(items, match, join) {
 window.play = { base, still, $, $$, add, go, at, stage, pairs };
 
 /* ---------- Tensile ---------- */
-const nail = (board, [x, y], i, tag = 'button') => add(board, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="nail" style="--x:${x};--y:${y};--img:url(${base}img/tensile/nail-${i % 5}.webp)"><i></i><b></b></${tag}>`);
-// A rope between two nails, laid out from where the nails are now.
+const nail = (board, [x, y], i, tag = 'button') => add(board, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="nail" style="--x:${x};--y:${y};--img:url(${base}img/tensile/nail-${i % 5}.webp);--shade:url(${base}img/tensile/shade-${i % 5}.webp)"><i></i><b></b></${tag}>`);
+// A rope between two nails, tied under the heads, laid out from where the nails are now. Always from left to right, so its light comes from above.
+const NECK = .615;
 function rope(box, a, b, grow) {
-  const n = a.offsetWidth, ax = a.offsetLeft + n / 2, ay = a.offsetTop + n * .44, dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop;
-  const el = add(box, `<div class="rope" style="left:${ax}px;top:${ay - n * .135}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><u></u><span><s></s></span></div>`);
+  const back = b.offsetLeft < a.offsetLeft, [p, q] = back ? [b, a] : [a, b], n = a.offsetWidth, dx = q.offsetLeft - p.offsetLeft, dy = q.offsetTop - p.offsetTop;
+  const at = `left:${p.offsetLeft + n / 2}px;top:${p.offsetTop + n * (NECK - .17)}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`;
+  const cast = add(box, `<div class="cast" style="${at}"></div>`), el = add(box, `<div class="rope" style="${at}"><span><s></s></span></div>`);
   if (grow && !still) {
-    go($('s', el), [{ transform: 'translateX(-100%)' }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.5,0,.2,1)' });
-    go($('u', el), [{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], 460);
-    go(b, [{ scale: 1 }, { scale: 1, offset: .6 }, { scale: 1.14 }, { scale: 1 }], 620);
+    go($('s', el), [{ transform: `translateX(${back ? 100 : -100}%)` }, { transform: 'none' }], 420, { easing: 'cubic-bezier(.5,0,.2,1)' });
+    go(cast, [{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], 460);
+    $$('i,b', b).forEach(e => go(e, [{ scale: 1 }, { scale: 1, offset: .6 }, { scale: 1.14 }, { scale: 1 }], 620));
   }
 }
-Object.assign(window.play, { nail, rope });
+Object.assign(window.play, { nail, rope, NECK });
 // In every round the pairs stand in order: 1st with 2nd, 3rd with 4th, and so on.
 const rounds = [
   { say: 'Adds to', goal: 19, n: [18, 1, 9, 10, 15, 4, 6, 13], ok: (a, b) => a + b === 19 },
