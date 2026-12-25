@@ -197,17 +197,36 @@ $$('.hangar').forEach(h => {
 if ($('.pit')) { const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); document.body.append(Object.assign(document.createElement('script'), { src: `${base}rakestone/board.js` })); }, { rootMargin: '700px' }); near.observe($('.pit')); }
 
 /* ---------- Lumiset ---------- */
-const glass = (table, tag, name, file, [x, y, r], z) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="gc" style="--x:${x};--y:${y};--r:${r};z-index:${z}"><b>${name}</b><img src="${base}img/lumiset/card-${file}.webp" alt="" loading="lazy"></${tag}>`);
-const category = (table, tag, name, symbol, x, y) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="cat ${symbol}" style="z-index:3;left:${x}cqw;top:${y}cqw"><b>${name}</b><span class="orb"><img src="${base}img/lumiset/${symbol}-symbol.webp" alt="" loading="lazy"><svg viewBox="0 0 100 100"><path d="M58 6A45 45 0 0 1 93 64"/><path d="M85 78A45 45 0 0 1 15 78"/><path d="M7 64A45 45 0 0 1 42 6"/></svg></span></${tag}>`);
-// A whole set: its category card cracks, flares and breaks into pieces of light.
+// The colour each object and each category throws on its glass, as in the game.
+const light = { candle: '255 229 144', lantern: '255 174 229', firefly: '255 216 122', arcticfox: '171 224 255', penguin: '255 157 131', polarbear: '166 199 255', glow: '255 194 77', polar: '94 184 255' };
+const glass = (table, tag, name, file, [x, y, r], z) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="gc" style="--c:${light[file]};--x:${x};--y:${y};--r:${r};z-index:${z}"><b>${name}</b><img src="${base}img/lumiset/card-${file}.webp" alt="" loading="lazy"></${tag}>`);
+const category = (table, tag, name, symbol, x, y) => add(table, `<${tag} ${tag === 'button' ? 'type="button" aria-pressed="false"' : ''} class="cat ${symbol}" style="--c:${light[symbol]};z-index:3;left:${x}cqw;top:${y}cqw"><b>${name}</b><svg viewBox="0 0 100 100"><path d="M54 5A45 45 0 0 1 91 69"/><path d="M87 76A45 45 0 0 1 13 76"/><path d="M9 69A45 45 0 0 1 46 5"/></svg></${tag}>`);
+// Where the glass of a category breaks: seven pieces at the rim, and one at the heart for each of them.
+const rim = [
+  '74% 42%,86% 45%,99% 46%,115% 47%,112% 84%,99% 75%,87% 67%,75% 58%',
+  '75% 58%,87% 67%,99% 75%,112% 84%,104% 103%,42% 112%,44% 99%,46% 85%,46% 71%',
+  '46% 71%,46% 85%,44% 99%,42% 112%,-4% 103%,-13% 76%,1% 68%,12% 61%,24% 54%',
+  '24% 54%,12% 61%,1% 68%,-13% 76%,-12% 7%,1% 15%,15% 20%,25% 29%',
+  '25% 29%,15% 20%,1% 15%,-12% 7%,-4% -3%,31% -12%,35% 1%,40% 11%,39% 23%',
+  '39% 23%,40% 11%,35% 1%,31% -12%,105% -9%,94% 1%,83% 12%,73% 23%',
+  '73% 23%,83% 12%,94% 1%,105% -9%,104% -3%,115% 47%,99% 46%,86% 45%,74% 42%'];
+const cuts = rim.flatMap(p => { const c = p.split(','); return [p, `49% 43%,${c.at(-1)},${c[0]}`]; });
+// A whole set: its category card cracks, flares and breaks into pieces of its own glass.
 async function shatter(table, cat, cards) {
   const q = table.clientWidth / 100, x = cat.offsetLeft / q + cat.offsetWidth / q / 2, y = cat.offsetTop / q + cat.offsetHeight / q / 2;
-  const flare = add(table, `<img class="flare" style="z-index:9;left:${x - 40}cqw;top:${y - 40}cqw" src="${base}img/lumiset/flare.webp" alt="">`);
-  const bits = ['opal-1', 'opal-2', 'opal-3', 'glint', 'quartz-1', 'rose-1', 'opal-1', 'glint', 'opal-2', 'rose-1', 'quartz-1', 'opal-3'].map(b => add(table, `<img class="bit" style="z-index:8;left:${x - 7}cqw;top:${y - 7}cqw" src="${base}img/lumiset/light-${b}.webp" alt="">`));
   cards.forEach(e => go(e, [{ opacity: 1 }, { opacity: 0 }], 120));
-  go(cat, [at(0, 0), { ...at(0, 0, 'scale(1.1)'), opacity: 1, offset: .75 }, { ...at(0, 0, 'scale(1.16)'), opacity: 0 }], 460);
-  go(flare, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .4 }, { transform: 'scale(1.7) rotate(8deg)', opacity: 0 }], 1150);
-  await Promise.all(bits.map((b, i) => { const a = i / 12 * 6.283 + .3, d = (26 + i % 3 * 10) * q; return go(b, [{ ...at(0, 0, 'scale(.3)'), opacity: 0 }, { ...at(Math.cos(a) * d * .6, Math.sin(a) * d * .6, `rotate(${i * 50}deg) scale(1.25)`), opacity: 1, offset: .22 }, { ...at(Math.cos(a) * d, Math.sin(a) * d + 6 * q, `rotate(${i * 75}deg) scale(1)`), opacity: 1, offset: .6 }, { ...at(Math.cos(a) * d * 1.1, Math.sin(a) * d + 26 * q, `rotate(${i * 100}deg) scale(.6)`), opacity: 0 }], 1700, { delay: 280, easing: 'cubic-bezier(.2,.7,.5,1)' }); }));
+  await go(cat, [at(0, 0), at(0, 0, 'scale(1.05)')], 260);
+  const flare = add(table, `<span class="flare" style="--c:${cat.style.getPropertyValue('--c')};z-index:9;left:${x - 50}cqw;top:${y - 53}cqw"></span>`);
+  const bits = cuts.map(c => add(table, `<span class="bit ${cat.className}" aria-hidden="true" style="${cat.style.cssText};z-index:8;clip-path:polygon(${c})">${cat.innerHTML}</span>`));
+  $$('.bit path', table).forEach(p => p.style.opacity = 1);
+  go(cat, [{ opacity: 0 }, { opacity: 0 }], 1);
+  go(flare, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(.4)', opacity: .7, offset: .26 }, { transform: 'scale(1)', opacity: 1, offset: .36 }, { transform: 'scale(1.1)', opacity: .8, offset: .55 }, { transform: 'scale(1.2)', opacity: 0 }], 1300, { easing: 'linear' });
+  await Promise.all(bits.map((b, i) => {
+    const c = cuts[i].split(',').map(p => p.split(' ').map(parseFloat)), mx = c.reduce((s, p) => s + p[0], 0) / c.length - 49, my = c.reduce((s, p) => s + p[1], 0) / c.length - 43;
+    const l = Math.hypot(mx, my), dx = mx / l * q, dy = my / l * q, d = i % 2 ? 17 : 30, r = (i * 37 % 11 - 5) * 9;
+    b.style.transformOrigin = `${49 + mx}% ${43 + my}%`;
+    return go(b, [{ ...at(0, 0, 'scale(1.05)'), opacity: 1 }, { ...at(dx, dy, 'scale(1.05)'), opacity: 1, offset: .1 }, { ...at(dx * 1.6, dy * 1.6, 'scale(1.06)'), opacity: 1, offset: .24, easing: 'cubic-bezier(.1,.7,.4,1)' }, { ...at(dx * d, dy * d, `rotate(${r * .8}deg)`), opacity: 1, offset: .6 }, { ...at(dx * d * 1.15, dy * d * 1.15 + 12 * q, `rotate(${r}deg) scale(.8)`), opacity: 0 }], 1500, { easing: 'linear' });
+  }));
   [flare, ...bits].forEach(e => e.remove());
 }
 // One card slides over the table and in behind its category; the ring lights up by a third.
@@ -218,7 +237,7 @@ async function tuck(table, card, cat, nth) {
   await go(card, [at(0, 0), at(0, -5 * q, 'scale(1.06)'), at(tx * .9, ty + side * q, 'scale(1.02)')], 480);
   card.style.zIndex = 2;
   await go(card, [at(tx * .9, ty + side * q, 'scale(1.02)'), at(tx, ty, `rotate(${-r}deg) scale(.98)`)], 260);
-  go($$('path', cat)[nth], [{ opacity: .28 }, { opacity: 1 }], 240);
+  cat.style.setProperty('--n', nth + 1); go($$('path', cat)[nth], [{ opacity: 0 }, { opacity: 1 }], 240);
 }
 Object.assign(window.play, { glass, category, shatter, tuck });
 $$('button.table').forEach(table => {
@@ -230,7 +249,7 @@ $$('button.table').forEach(table => {
     await shatter(table, cat, els);
     await rest(500);
     const q = table.clientWidth / 100;
-    $$('path', cat).forEach(a => go(a, [{ opacity: .28 }, { opacity: .28 }], 1));
+    cat.style.setProperty('--n', 0); $$('path', cat).forEach(a => go(a, [{ opacity: 0 }, { opacity: 0 }], 1));
     go(cat, [{ ...at(0, -8 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 600);
     els.forEach((e, i) => { e.style.zIndex = 4 + i; });
     await Promise.all(els.map((e, i) => go(e, [{ ...at(0, 24 * q), opacity: 0 }, { ...at(0, 0), opacity: 1 }], 620, { delay: 200 + i * 120 })));

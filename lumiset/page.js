@@ -3,7 +3,7 @@
 const { $, $$, still, go, at, pairs, glass, category, shatter, tuck } = window.play;
 
 const table = $('.sorter'), hint = $('.hint');
-const deal = [['firefly', 'firefly', 0, [2, 59, -6]], ['arctic fox', 'arcticfox', 1, [36, 55, 3]], ['candle', 'candle', 0, [71, 60, 7]], ['penguin', 'penguin', 1, [6, 85, 5]], ['oil lantern', 'lantern', 0, [39, 83, -4]], ['polar bear', 'polarbear', 1, [70, 86, -5]]];
+const deal = [['firefly', 'firefly', 0, [2, 49, -6]], ['arctic fox', 'arcticfox', 1, [36, 47, 3]], ['candle', 'candle', 0, [71, 49, 7]], ['penguin', 'penguin', 1, [6, 85, 5]], ['oil lantern', 'lantern', 0, [38, 83, -4]], ['polar bear', 'polarbear', 1, [70, 86, -5]]];
 let cats, cards, count, hands = 0, turn = 0;
 const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 function set() {

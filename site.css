@@ -215,18 +215,20 @@ a.block:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .table{position:relative;display:block;width:100%;max-width:580px;margin:0 auto;aspect-ratio:1/.92;container-type:inline-size}
 .table span,.table button,.table img{position:absolute;max-width:none}
 .table span,.table img{pointer-events:none}
-.table .gc{width:27cqw;height:35cqw;border-radius:4cqw;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);rotate:calc(var(--r)*1deg);background:linear-gradient(160deg,rgba(190,176,255,.9),rgba(116,98,214,.92) 45%,rgba(82,66,186,.95));box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.65),inset 0 -1.2cqw 2cqw rgba(140,220,255,.45),0 2.4cqw 4cqw rgba(40,24,110,.38)}
-.table .gc b,.table .cat b{position:absolute;left:4%;right:4%;top:3.5%;padding:.9cqw 0 1.1cqw;border-radius:2.6cqw;background:#4a3d96;color:#fff;font-weight:800;font-size:max(12px,3.4cqw);line-height:1.15;text-align:center}
-.table .gc img{left:11%;top:26%;width:78%}
-.table .cat{width:34cqw;height:42.5cqw;background:url(img/lumiset/category.webp) 0/100% 100%;filter:drop-shadow(0 2cqw 3cqw rgba(40,24,110,.45))}
-.table .cat b{left:9%;right:9%;top:9%;border-radius:2cqw;font-size:max(11px,3cqw)}
-.table .orb{left:50%;top:60%;width:14cqw;height:14cqw;margin:-7cqw;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe9b8,#ffac3b 55%,#e07f10);display:block}
-.table .orb img{inset:24%;width:52%}
-.table .arc{inset:-1.8cqw;border-radius:50%;border:1.3cqw solid rgba(255,255,255,.28)}
-.table svg{position:absolute;inset:-2.3cqw;width:18.6cqw;height:18.6cqw}
-.table path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;opacity:.28}
-.table .bit{width:14cqw;opacity:0}
-.table .flare{width:80cqw;height:80cqw;opacity:0}
+.gc{width:var(--w);height:calc(var(--w)*1.25);border-radius:calc(var(--w)*.19);color:#fff;background:radial-gradient(46% 38% at 50% 44%,rgb(var(--c)/.42),transparent),url(img/lumiset/glass.webp) 0/100% 100%;
+  box-shadow:inset 0 calc(var(--w)*-.05) calc(var(--w)*.012) rgb(var(--c)/.42),inset 0 0 0 calc(var(--w)*.03) rgb(var(--c)/.22),0 calc(var(--w)*.02) calc(var(--w)*.05) rgba(34,18,96,.5),0 calc(var(--w)*.09) calc(var(--w)*.2) rgb(var(--c)/.6)}
+.gc b{position:absolute;z-index:1;left:4%;right:4%;top:86%;translate:0 -50%;font-size:max(12px,var(--w)*.13);line-height:1;font-weight:700;text-align:center;text-shadow:0 1px 3px #1c0c45}
+.gc img{position:absolute;left:6%;top:5.2%;width:88%}
+.table .gc{--w:27cqw;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);rotate:calc(var(--r)*1deg)}
+.table .cat{width:34cqw;height:42.5cqw;color:#fff;background:0/100% 100%;filter:drop-shadow(0 .8cqw 1cqw rgba(34,18,96,.4)) drop-shadow(0 2cqw 3cqw rgb(var(--c)/.6))}
+.table .cat::before{content:"";position:absolute;inset:0;background:0/100% 100%;opacity:calc(var(--n,0)/3);transition:opacity .3s}
+.table .glow{background-image:url(img/lumiset/category-glow.webp)}.table .glow::before{background-image:url(img/lumiset/category-glow-full.webp)}
+.table .polar{background-image:url(img/lumiset/category-polar.webp)}.table .polar::before{background-image:url(img/lumiset/category-polar-full.webp)}
+.table .cat b{position:absolute;left:10%;right:10%;top:18.3%;translate:0 -50%;font-size:max(12px,4cqw);line-height:1.06;font-weight:800;text-align:center;text-shadow:0 1px 3px #1c0c45}
+.table svg{position:absolute;left:50%;top:59%;width:22.9cqw;height:22.9cqw;margin:-11.45cqw;filter:drop-shadow(0 0 .8cqw rgb(var(--c)))}
+.table path{fill:none;stroke:#fff8e8;stroke-width:4.8;stroke-linecap:round;opacity:0}
+.table .bit{opacity:0;filter:none}
+.table .flare{width:100cqw;height:100cqw;opacity:0;background:url(img/lumiset/flare.webp) 0/100% 100%,radial-gradient(closest-side,#fff 14%,rgb(var(--c)/.8) 32%,rgb(var(--c)/.3) 60%,transparent)}
 
 /* Postlet: a sheet of notebook paper over the glass */
 .paper{color:#3a3530;--m:12px;padding-bottom:36px}
@@ -380,7 +382,7 @@ dt{font-weight:900}dd{margin:0}
   .dock::before{left:0;background-position:100% 0;box-shadow:inset -5px 0 0 #7f92cc,inset -11px 0 0 #b85f36,inset -14px 0 0 #1b2147,14px 0 26px rgba(4,6,22,.6)}
   .dock::after{right:0;box-shadow:inset 5px 0 0 #7f92cc,inset 11px 0 0 #b85f36,inset 14px 0 0 #1b2147,-14px 0 26px rgba(4,6,22,.6)}
 }
-.early :is(.space,.planet i,.floor,.glass-top,.dock)::before,.early .dock::after,.early :is(.space,.planet i,.cat,.rake,.drive){background-image:none!important}
+.early :is(.space,.planet i,.floor,.glass-top,.cat,.dock)::before,.early .dock::after,.early :is(.space,.planet i,.cat,.gc,.rake,.drive){background-image:none!important}
 
 /* 404: the gold tile lies on the bench */
 .lost main,.lost .bench{min-height:0}
