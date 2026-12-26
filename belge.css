@@ -53,6 +53,7 @@
 :lang(tr)>body .lang::before{content:"Türkçe"}
 :lang(ro)>body .lang::before{content:"Română"}
 :lang(es)>body .lang::before{content:"Español"}
+:lang(de)>body .lang::before{content:"Deutsch"}
 .lang a[lang]{background:linear-gradient(#fff,#eef3fb);box-shadow:inset 0 0 0 1.5px var(--tile-edge),0 2px 0 var(--tile-edge)}
 .lang a:not([lang]){margin-right:0;padding:0 6px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
